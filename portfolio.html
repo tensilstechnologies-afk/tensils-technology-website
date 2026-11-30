@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Portfolio — Tensils Technology</title>
+    <meta name="description" content="Portfolio of Tensils Technology — websites, stores and systems designed, built and launched for businesses in Pakistan and worldwide. Filter by service or industry, or search by name." />
+    <script>
+      /* Apply the saved theme before first paint — no flash.
+         Key "tensils-theme" is shared with the home, services and contact pages. */
+      (function () {
+        var t = "dark";
+        try {
+          var saved = window.localStorage.getItem("tensils-theme");
+          if (saved === "light" || saved === "dark") t = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --teal: #02c0a7;
+        --teal-dark: #019e88;
+        --bg: #050b16;
+        --bg-soft: #081120;
+        --surface: #0a1626;
+        --surface-2: #0d1b30;
+        --border: rgba(148, 178, 205, 0.16);
+        --border-strong: rgba(148, 178, 205, 0.28);
+        --heading: #ffffff;
+        --body: #9db1c6;
+        --body-strong: #c8d6e4;
+        --card-shadow: none;
+        --glow: rgba(2, 192, 167, 0.16);
+        --footer-bg: #040912;
+        --footer-border: rgba(148, 178, 205, 0.12);
+        --header-bg: rgba(5, 11, 22, 0.92);
+      }
+      [data-theme="light"] {
+        --bg: #f4f7f9;
+        --bg-soft: #eef3f6;
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --border: #dde7ee;
+        --border-strong: #c9d8e2;
+        --heading: #0a1728;
+        --body: #43566b;
+        --body-strong: #22344a;
+        --card-shadow: 0 10px 30px rgba(10, 30, 50, 0.07);
+        --glow: rgba(2, 192, 167, 0.13);
+        --footer-bg: #ffffff;
+        --footer-border: #dde7ee;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.35s ease, color 0.35s ease;
+      }
+      h1, h2, h3, .logo-text { font-family: "Sora", "Manrope", system-ui, sans-serif; color: var(--heading); }
+      a { color: inherit; }
+      img, svg { display: block; }
+      button { font-family: inherit; cursor: pointer; }
+      input { font-family: inherit; }
+      :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Header (stays dark in both modes, scrolls away) ---------- */
+      .site-header {
+        position: relative; z-index: 60;
+        background: var(--header-bg);
+        border-bottom: 1px solid rgba(148, 178, 205, 0.14);
+      }
+      .header-in { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+      .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+      .logo-mark { width: 38px; height: 38px; flex: none; }
+      .logo-text { color: #fff; font-weight: 800; font-size: 17px; letter-spacing: 0.14em; line-height: 1.05; }
+      .logo-text small { display: block; font-size: 9.5px; letter-spacing: 0.34em; color: var(--teal); font-weight: 700; }
+      .main-nav { display: flex; gap: 6px; margin-left: auto; }
+      .main-nav a {
+        position: relative;
+        color: #b9c9da; text-decoration: none; font-weight: 600; font-size: 15px;
+        padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center;
+        border-radius: 8px;
+      }
+      .main-nav a:hover { color: #fff; }
+      .main-nav a.active { color: #fff; }
+      .main-nav a.active::after {
+        content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px;
+        height: 2px; border-radius: 2px; background: var(--teal);
+      }
+      .header-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+      .theme-toggle {
+        width: 40px; height: 40px; border-radius: 50%; border: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--teal); color: #fff;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+      .theme-toggle:hover { transform: scale(1.06); }
+      .theme-toggle svg { width: 20px; height: 20px; }
+      [data-theme="light"] .theme-toggle { background: #0a1728; }
+      .theme-toggle .icon-moon { display: none; }
+      [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+      [data-theme="light"] .theme-toggle .icon-moon { display: block; }
+      .btn-quote {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--teal); color: #04241f; text-decoration: none;
+        font-weight: 800; font-size: 14.5px; padding: 11px 20px; min-height: 44px;
+        border-radius: 999px; white-space: nowrap;
+        transition: background-color 0.2s ease;
+      }
+      .btn-quote:hover { background: #25d3bd; }
+      .menu-btn {
+        display: none; width: 44px; height: 44px; border-radius: 10px;
+        background: transparent; border: 1px solid rgba(148,178,205,.3);
+        color: #fff; align-items: center; justify-content: center;
+      }
+      .menu-btn svg { width: 22px; height: 22px; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: hidden; padding: 64px 0 34px; }
+      .hero::before {
+        content: ""; position: absolute; top: -220px; right: -140px;
+        width: 620px; height: 620px; border-radius: 50%;
+        background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+        pointer-events: none;
+      }
+      .breadcrumb {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em;
+        text-transform: uppercase; margin-bottom: 26px; position: relative;
+      }
+      .breadcrumb a { color: var(--body); text-decoration: none; padding: 10px 0; display: inline-block; }
+      .breadcrumb a:hover { color: var(--teal); }
+      .breadcrumb .sep { color: var(--body); opacity: 0.55; }
+      .breadcrumb .current { color: var(--teal); }
+      .hero h1 {
+        font-size: clamp(44px, 6.4vw, 76px); line-height: 1.04; font-weight: 800;
+        margin: 0 0 20px; letter-spacing: -0.01em; position: relative;
+      }
+      .hero h1 .accent { color: var(--teal); }
+      .hero p.lede { font-size: 18px; max-width: 640px; margin: 0; position: relative; }
+      .count-line {
+        position: relative; margin-top: 34px;
+        display: flex; align-items: baseline; gap: 12px;
+      }
+      .count-line .count-num {
+        font-family: "Sora", sans-serif; font-size: clamp(38px, 4.6vw, 54px);
+        font-weight: 800; line-height: 1; color: var(--heading); font-variant-numeric: tabular-nums;
+      }
+      .count-line .count-label { font-size: 17px; font-weight: 600; color: var(--body); }
+
+      /* ---------- Filter bar (white pill, sticky) ---------- */
+      .filter-zone { position: sticky; top: 12px; z-index: 45; padding: 10px 0 4px; }
+      .filter-bar {
+        position: relative;
+        background: #ffffff; border: 1px solid #e2eaf0; border-radius: 999px;
+        padding: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        box-shadow: 0 18px 42px rgba(2, 10, 20, 0.35);
+      }
+      [data-theme="light"] .filter-bar { box-shadow: 0 14px 34px rgba(10, 30, 50, 0.14); }
+      .svc-pills { display: flex; gap: 4px; flex: none; flex-wrap: wrap; }
+      .svc-btn {
+        border: none; background: transparent; color: #22344a;
+        font-weight: 700; font-size: 15px; padding: 10px 18px; min-height: 44px;
+        border-radius: 999px; transition: background-color 0.18s ease, color 0.18s ease;
+      }
+      .svc-btn:hover { background: #eef4f7; }
+      .svc-btn[aria-pressed="true"] { background: var(--teal); color: #ffffff; }
+      .svc-btn[aria-pressed="true"]:hover { background: var(--teal-dark); }
+
+      .industry-wrap { position: relative; flex: none; }
+      .industry-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: #ffffff; color: #22344a; border: 1px solid #c9d8e2;
+        font-weight: 700; font-size: 15px; padding: 10px 16px; min-height: 44px;
+        border-radius: 999px; max-width: 300px;
+        transition: border-color 0.18s ease;
+      }
+      .industry-btn:hover { border-color: var(--teal); }
+      .industry-btn .ind-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .industry-btn svg { width: 16px; height: 16px; flex: none; color: #5b7186; transition: transform 0.2s ease; }
+      .industry-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .industry-panel {
+        position: absolute; top: calc(100% + 10px); left: 0; width: 360px; max-width: 92vw;
+        background: #ffffff; border: 1px solid #dde7ee; border-radius: 18px;
+        box-shadow: 0 28px 56px rgba(2, 12, 24, 0.35); z-index: 50; overflow: hidden;
+      }
+      .industry-panel[hidden] { display: none; }
+      .ind-search { padding: 12px; border-bottom: 1px solid #e6edf2; }
+      .ind-search input {
+        width: 100%; background: #f1f5f8; color: #0a1728;
+        border: 1px solid #d5e0e8; border-radius: 10px;
+        padding: 10px 13px; font-size: 15px; min-height: 44px;
+      }
+      .ind-search input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(2,192,167,.18); }
+      .ind-list { max-height: 320px; overflow-y: auto; padding: 6px; }
+      .ind-option {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        background: none; border: none; border-radius: 10px; text-align: left;
+        padding: 10px 11px; min-height: 44px; font-size: 15px; color: #22344a;
+      }
+      .ind-option:hover { background: #eef7f5; }
+      .ind-option .ind-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ind-option .ind-count { color: #7b8fa3; font-size: 13.5px; font-weight: 600; flex: none; }
+      .ind-option .ind-check { width: 18px; height: 18px; flex: none; color: var(--teal); visibility: hidden; }
+      .ind-option.selected { font-weight: 700; }
+      .ind-option.selected .ind-check { visibility: visible; }
+      .ind-empty { padding: 16px 13px; font-size: 14.5px; color: #5b7186; }
+      .ind-foot {
+        padding: 10px 16px; border-top: 1px solid #e6edf2;
+        font-size: 13px; color: #7b8fa3; background: #f8fafb;
+      }
+
+      .search-box {
+        flex: 1 1 220px; display: flex; align-items: center; gap: 9px;
+        background: #f1f5f8; border: 1px solid transparent; border-radius: 999px; padding: 0 16px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .search-box:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(2,192,167,.16); background: #fff; }
+      .search-box svg { width: 18px; height: 18px; flex: none; color: #5b7186; }
+      .search-box input {
+        flex: 1; min-width: 0; border: none; background: transparent; color: #0a1728;
+        font-size: 15.5px; min-height: 44px; padding: 0;
+      }
+      .search-box input:focus { outline: none; }
+      .search-box input::placeholder { color: #7b8fa3; }
+
+      /* ---------- Active filter chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 4px 0; }
+      .chips:empty { display: none; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(2, 192, 167, 0.13); color: var(--heading);
+        border: 1px solid rgba(2, 192, 167, 0.5); border-radius: 999px;
+        font-size: 14px; font-weight: 700; padding: 5px 6px 5px 14px; min-height: 36px;
+      }
+      .chip button {
+        width: 26px; height: 26px; border-radius: 50%; border: none; flex: none;
+        background: var(--teal); color: #ffffff; font-size: 15px; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .chip button:hover { background: var(--teal-dark); }
+
+      /* ---------- Project grid ---------- */
+      .grid-section { padding: 30px 0 90px; }
+      .grid {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 34px 26px; padding-top: 22px;
+      }
+      .card {
+        position: relative; display: block; text-decoration: none;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      .card:hover { border-color: rgba(2, 192, 167, 0.55); transform: translateY(-3px); }
+      .tile {
+        position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+        border-radius: 19px 19px 0 0;
+        background: linear-gradient(135deg, #081a33 0%, #0a2e3f 48%, #027a68 100%);
+      }
+      .tile-chrome {
+        position: absolute; top: 0; left: 0; right: 0; height: 34px;
+        background: rgba(3, 10, 20, 0.55); display: flex; align-items: center; gap: 10px;
+        padding: 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .tile-dots { display: flex; gap: 5px; flex: none; }
+      .tile-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); }
+      .tile-dots i:first-child { background: #ff5f57; }
+      .tile-dots i:nth-child(2) { background: #febc2e; }
+      .tile-dots i:nth-child(3) { background: #28c840; }
+      .tile-addr {
+        flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.1); border-radius: 6px;
+        color: rgba(255, 255, 255, 0.85); font-size: 11.5px; font-weight: 600;
+        padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .tile-letter {
+        position: absolute; inset: 34px 0 0; display: flex; align-items: center; justify-content: center;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 92px; line-height: 1;
+        color: rgba(255, 255, 255, 0.92); text-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+        user-select: none;
+      }
+      .badge {
+        position: absolute; top: 46px; z-index: 2;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+        padding: 5px 11px; border-radius: 999px; line-height: 1.35;
+      }
+      .badge-svc { left: 12px; background: var(--teal); color: #ffffff; }
+      .badge-live { right: 12px; background: #ffffff; color: #0a2e3f; }
+      .arrow-btn {
+        position: absolute; top: -17px; right: 16px; z-index: 3;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: #0d1b30; border: 1px solid rgba(148, 178, 205, 0.35); color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      }
+      .arrow-btn svg { width: 19px; height: 19px; }
+      .card:hover .arrow-btn { background: var(--teal); border-color: var(--teal); transform: rotate(45deg); }
+      .card-body { padding: 18px 20px 20px; }
+      .card-title { font-size: 20px; font-weight: 700; margin: 0 0 5px; line-height: 1.3; transition: color 0.18s ease; overflow-wrap: anywhere; }
+      .card:hover .card-title { color: var(--teal); }
+      .card-cat { margin: 0; font-size: 14.5px; color: var(--body); }
+
+      .empty-state {
+        border: 1px dashed var(--border-strong); border-radius: 20px;
+        padding: 56px 24px; text-align: center; margin-top: 22px;
+      }
+      .empty-state[hidden] { display: none; }
+      .empty-state p { margin: 0 0 18px; font-size: 17px; color: var(--body-strong); }
+      .btn-clear {
+        background: var(--teal); color: #04241f; border: none; border-radius: 999px;
+        font-weight: 800; font-size: 15px; padding: 11px 22px; min-height: 44px;
+      }
+      .btn-clear:hover { background: #25d3bd; }
+      #sentinel { height: 1px; }
+      .load-note { text-align: center; font-size: 14px; color: var(--body); padding-top: 26px; }
+      .load-note[hidden] { display: none; }
+
+      /* ---------- CTA panel ---------- */
+      .cta-section { padding: 0 0 96px; }
+      .cta {
+        position: relative; overflow: hidden; border-radius: 30px;
+        background: linear-gradient(130deg, #081426 0%, #0a1f33 55%, #07332e 100%);
+        border: 1px solid rgba(2, 192, 167, 0.35);
+        padding: clamp(2.4rem, 5.5vw, 4.2rem);
+      }
+      .cta::before {
+        content: ""; position: absolute; top: -180px; right: -120px;
+        width: 480px; height: 480px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(2, 192, 167, 0.22) 0%, transparent 65%);
+        pointer-events: none;
+      }
+      .cta-in { position: relative; max-width: 640px; }
+      .eyebrow {
+        color: var(--teal); font-size: 13px; font-weight: 800;
+        letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 18px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--teal); border-radius: 2px; }
+      .cta h2 { color: #ffffff; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; margin: 0 0 14px; font-weight: 800; }
+      .cta p { margin: 0; font-size: 16.5px; color: #b9c9da; max-width: 52ch; }
+      .cta-btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+      .btn-teal {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--teal); color: #04241f; text-decoration: none;
+        font-weight: 800; font-size: 15.5px; padding: 13px 26px; min-height: 50px;
+        border-radius: 999px; transition: background-color 0.2s ease;
+      }
+      .btn-teal:hover { background: #25d3bd; }
+      .btn-outline {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: transparent; color: #ffffff; text-decoration: none;
+        font-weight: 700; font-size: 15.5px; padding: 13px 26px; min-height: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .btn-outline:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+
+      /* ---------- Footer ---------- */
+      .site-footer { background: var(--footer-bg); border-top: 1px solid var(--footer-border); }
+      .footer-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr 1.1fr; gap: 36px; padding: 60px 0 44px; }
+      .site-footer .logo-text { color: var(--heading); }
+      .footer-tag { margin: 16px 0 0; font-size: 15px; max-width: 300px; }
+      .footer-h { font-family: "Sora", sans-serif; color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; margin: 4px 0 16px; }
+      .footer-links { list-style: none; margin: 0; padding: 0; }
+      .footer-links li { margin-bottom: 6px; font-size: 15px; }
+      .footer-links a { text-decoration: none; color: var(--body); display: inline-flex; align-items: center; min-height: 32px; }
+      .footer-links a:hover { color: var(--teal); }
+      .footer-contact { list-style: none; margin: 0; padding: 0; }
+      .footer-contact li { margin-bottom: 12px; font-size: 15px; display: flex; gap: 10px; align-items: flex-start; }
+      .footer-contact svg { width: 17px; height: 17px; color: var(--teal); flex: none; margin-top: 3px; }
+      .footer-contact a { text-decoration: none; overflow-wrap: anywhere; }
+      .footer-contact a:hover { color: var(--teal); }
+      .footer-bottom {
+        border-top: 1px solid var(--footer-border); padding: 20px 0 26px;
+        display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13.5px;
+      }
+
+      /* ---------- Floating contact rail (stays dark in both modes) ---------- */
+      .rail {
+        position: fixed; right: 18px; bottom: 22px; z-index: 50;
+        background: #0a1626; border: 1px solid rgba(148, 178, 205, 0.25); border-radius: 999px;
+        padding: 8px; display: flex; flex-direction: column; gap: 6px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      }
+      .rail a {
+        width: 42px; height: 42px; border-radius: 50%; color: #c8d6e4;
+        display: flex; align-items: center; justify-content: center; text-decoration: none;
+      }
+      .rail a:hover { background: rgba(2, 192, 167, 0.18); color: var(--teal); }
+      .rail svg { width: 20px; height: 20px; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1020px) {
+        .grid { grid-template-columns: repeat(2, 1fr); }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 820px) {
+        .main-nav {
+          display: none; position: absolute; top: 100%; left: 0; right: 0;
+          background: #050b16; border-bottom: 1px solid rgba(148,178,205,.16);
+          flex-direction: column; padding: 10px 16px 16px; gap: 2px; margin-left: 0;
+        }
+        .main-nav.open { display: flex; }
+        .main-nav a { padding: 12px 10px; }
+        .main-nav a.active::after { left: 10px; right: auto; width: 34px; }
+        .menu-btn { display: inline-flex; }
+        .btn-quote { display: none; }
+      }
+      @media (max-width: 720px) {
+        .filter-bar { border-radius: 26px; }
+        .svc-pills { order: 1; }
+        .industry-wrap { order: 2; position: static; }
+        .industry-btn { max-width: 100%; }
+        .industry-panel { left: 8px; right: 8px; width: auto; max-width: none; top: auto; margin-top: 8px; }
+        .search-box { order: 3; flex-basis: 100%; }
+        .rail { display: none; }
+      }
+      @media (max-width: 640px) {
+        .grid { grid-template-columns: 1fr; }
+        .hero { padding: 48px 0 26px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+        .logo-text { font-size: 15px; }
+        .tile-letter { font-size: 76px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= Header (stays dark in both modes) ================= -->
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="logo" href="https://tensils-technology-website.vercel.app/" aria-label="Tensils Technology — home">
+          <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" stroke="#02C0A7" stroke-width="3"/>
+            <path d="M15 17 L24 25 L33 17" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 26 L24 34 L33 26" stroke="#02C0A7" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-text">TENSILS<small>TECHNOLOGY</small></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+          <a href="https://tensils-technology-website.vercel.app/">Home</a>
+          <a href="https://tensils-technology-website.vercel.app/services.html">Services</a>
+          <a href="/portfolio.html" class="active" aria-current="page">Portfolio</a>
+          <a href="https://tensils-technology-website.vercel.app/contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <a class="btn-quote" href="https://wa.me/923492836687" target="_blank" rel="noopener">Request a quote <span aria-hidden="true">→</span></a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= Hero ================= -->
+      <section class="hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="https://tensils-technology-website.vercel.app/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Portfolio</span>
+          </nav>
+          <h1>Our <span class="accent">work.</span></h1>
+          <p class="lede">Websites, stores and systems we designed, built and launched for businesses in Pakistan and worldwide. Filter by service or industry, or search for a name.</p>
+          <div class="count-line" aria-live="polite">
+            <span class="count-num" id="resultCount">177</span>
+            <span class="count-label" id="resultLabel">projects match</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Filter bar (sticky) ================= -->
+      <div class="wrap">
+        <div class="filter-zone">
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <div class="svc-pills" role="group" aria-label="Filter by service">
+              <button class="svc-btn" type="button" data-service="all" aria-pressed="true">All</button>
+              <button class="svc-btn" type="button" data-service="web" aria-pressed="false">Web</button>
+              <button class="svc-btn" type="button" data-service="mobile" aria-pressed="false">Mobile</button>
+              <button class="svc-btn" type="button" data-service="software" aria-pressed="false">Software</button>
+            </div>
+
+            <div class="industry-wrap">
+              <button class="industry-btn" id="industryBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="industryPanel">
+                <span class="ind-label" id="industryBtnLabel">All industries</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="industry-panel" id="industryPanel" hidden>
+                <div class="ind-search">
+                  <input type="text" id="industrySearch" placeholder="Search industries" aria-label="Search industries" autocomplete="off" />
+                </div>
+                <div class="ind-list" id="industryList" role="listbox" aria-label="Industries"></div>
+                <div class="ind-foot" id="industryFoot"></div>
+              </div>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Search projects..." aria-label="Search projects" autocomplete="off" />
+            </div>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+
+      <!-- ================= Project grid ================= -->
+      <section class="grid-section">
+        <div class="wrap">
+          <div class="grid" id="grid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <p>No projects match this filter yet.</p>
+            <button class="btn-clear" id="clearFilters" type="button">Clear all filters</button>
+          </div>
+          <div id="sentinel" aria-hidden="true"></div>
+          <p class="load-note" id="loadNote" hidden></p>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <section class="cta-section">
+        <div class="wrap">
+          <div class="cta">
+            <div class="cta-in">
+              <p class="eyebrow">Let's talk</p>
+              <h2>Have a project in mind?</h2>
+              <p>Tell us about it. We reply within one business day with a plan, a timeline and the team who will build it.</p>
+              <div class="cta-btns">
+                <a class="btn-teal" href="https://wa.me/923492836687" target="_blank" rel="noopener">Request a quote <span aria-hidden="true">→</span></a>
+                <a class="btn-outline" href="https://tensils-technology-website.vercel.app/contact.html">Book a meeting</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="https://tensils-technology-website.vercel.app/" aria-label="Tensils Technology — home">
+              <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" stroke="#02C0A7" stroke-width="3"/>
+                <path d="M15 17 L24 25 L33 17" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--heading)"/>
+                <path d="M15 26 L24 34 L33 26" stroke="#02C0A7" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="logo-text">TENSILS<small>TECHNOLOGY</small></span>
+            </a>
+            <p class="footer-tag">We build software that runs your business — websites, CRM, ERP, dashboards and management systems.</p>
+          </div>
+          <div>
+            <h3 class="footer-h">Explore</h3>
+            <ul class="footer-links">
+              <li><a href="https://tensils-technology-website.vercel.app/">Home</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">Services</a></li>
+              <li><a href="/portfolio.html" aria-current="page">Portfolio</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-h">Services</h3>
+            <ul class="footer-links">
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">WordPress</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">Shopify</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">Web Development</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">SEO</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">ERP</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">Business Dashboard</a></li>
+              <li><a href="https://tensils-technology-website.vercel.app/services.html">Management Systems</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-h">Contact</h3>
+            <ul class="footer-contact">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp<br /><a href="https://wa.me/923492836687" target="_blank" rel="noopener">+92 349 2836687</a></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <span>E-mail<br /><a href="mailto:tensilstechnologies@gmail.com">tensilstechnologies@gmail.com</a></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Headquarters<br />Sahiwal, Pakistan</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Tensils Technology. All rights reserved.</span>
+          <span>Websites · CRM · ERP · POS · Dashboards</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= Floating contact rail (stays dark in both modes) =================
+         Exactly three icons per the user's instruction: Fiverr, WhatsApp, LinkedIn.
+         The user has not yet sent his Fiverr / LinkedIn profile URLs (on record since
+         2026-11-27), so Fiverr and LinkedIn point to the platforms' homepages for now —
+         the same temporary convention the site already uses for Fiverr — and get
+         patched to the real profiles the moment he sends them. -->
+    <div class="rail" aria-label="Quick contact">
+      <a href="https://www.fiverr.com" target="_blank" rel="noopener" aria-label="Fiverr">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 2.9c-3 0-4.9 2-4.9 5v1.4H5.9v3.6h2.8V21h3.8v-8.1h3l.6-3.6h-3.6V7.9c0-1 .4-1.5 1.5-1.5h2.5V3.2c-.9-.2-1.9-.3-2.9-.3Z"/><circle cx="19.4" cy="19.4" r="1.7"/></svg>
+      </a>
+      <a href="https://wa.me/923492836687" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S.02 4.88.02 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.31h4.52V23H.24V8.31ZM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34V8.31Z"/></svg>
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Theme toggle ---------- */
+        var toggle = document.getElementById("themeToggle");
+        function syncToggleLabel() {
+          var isLight = document.documentElement.getAttribute("data-theme") === "light";
+          var label = isLight ? "Switch to dark mode" : "Switch to light mode";
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        }
+        syncToggleLabel();
+        toggle.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", next);
+          try { window.localStorage.setItem("tensils-theme", next); } catch (e) {}
+          syncToggleLabel();
+        });
+
+        /* ---------- Mobile menu ---------- */
+        var menuBtn = document.getElementById("menuBtn");
+        var nav = document.getElementById("mainNav");
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.tagName === "A") {
+            nav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        /* ---------- Project data (all 177 live projects, verbatim) ---------- */
+        var PROJECTS = [{"n":"Wood and Western","c":"Amazon FBA Services","u":"https://woodandwestern.com/"},{"n":"C Locksymposium","c":"Animals / Agriculture & Events","u":"https://c-locksymposium.com/"},{"n":"Journalbycamila","c":"Animals / Agriculture & Events","u":"https://journalbycamila.com/"},{"n":"Precisionautoprotection","c":"Automotive Services","u":"https://precisionautoprotection.com/"},{"n":"Hmagneticsolutions","c":"Basic Package Website","u":"https://hmagneticsolutions.org/"},{"n":"Aromanova","c":"Beauty, Spa & Wellness","u":"https://aromanova.net/"},{"n":"Demirtasinjectables","c":"Beauty, Spa & Wellness","u":"https://demirtasinjectables.nl/"},{"n":"Hervanityedit","c":"Beauty, Spa & Wellness","u":"https://hervanityedit.com/"},{"n":"Innertouch","c":"Beauty, Spa & Wellness","u":"https://innertouch.ae/"},{"n":"Laserandco","c":"Beauty, Spa & Wellness","u":"https://laserandco.nl/"},{"n":"Nushskincare","c":"Beauty, Spa & Wellness","u":"https://nushskincare.com/"},{"n":"Sedawellness","c":"Beauty, Spa & Wellness","u":"https://sedawellness.es/"},{"n":"Theaestheticrentalco","c":"Beauty, Spa & Wellness","u":"https://theaestheticrentalco.com/"},{"n":"Thecosmetichub","c":"Beauty, Spa & Wellness","u":"https://thecosmetichub.co.uk/"},{"n":"Thegrowthguarantee","c":"Beauty, Spa & Wellness","u":"https://thegrowthguarantee.com/"},{"n":"Zenyaklinikk","c":"Beauty, Spa & Wellness","u":"https://zenyaklinikk.no/"},{"n":"The Cosmic Wonder","c":"Blog Website","u":"https://www.thecosmicwonder.com/"},{"n":"Vechtnieuws","c":"Blog Website","u":"https://vechtnieuws.nl/"},{"n":"WelcomeMe","c":"Blog Website","u":"https://welcomeme.world/"},{"n":"True Books Bookkeeping","c":"Bookkeeping","u":"https://truebooksbookkeeping.com/"},{"n":"Vabusinessassistance","c":"Business Assistance","u":"https://vabusinessassistance.com/consultation/"},{"n":"DataWard","c":"Business Consulting & Growth Services","u":"https://dataward.com/"},{"n":"Evolvere","c":"Business Consulting & Growth Services","u":"https://evolvere.au/"},{"n":"Grandview Capital / Grandview Capital Lending","c":"Business Consulting & Growth Services","u":"https://grandviewcapital.com/"},{"n":"ICE Watch App","c":"Business Consulting & Growth Services","u":"https://icewatchapp.org/"},{"n":"Llq","c":"Business Consulting & Growth Services","u":"https://llq.cbz.temporary.site/"},{"n":"Quickfundcap","c":"Business Consulting & Growth Services","u":"https://quickfundcap.com/"},{"n":"ShealyLampp","c":"Business Consulting & Growth Services","u":"https://shealylampp.com/"},{"n":"STEMCAT","c":"Business Consulting & Growth Services","u":"https://stemcat.org/"},{"n":"The Carter Group","c":"Business Consulting & Growth Services","u":"https://thecartergroupllc.com/"},{"n":"NemLeje","c":"Car Rental","u":"https://nemleje.com/"},{"n":"Anabeckcoaching","c":"Coaching & Relationship Services","u":"https://anabeckcoaching.com/"},{"n":"Chenyaozhang","c":"Coaching & Relationship Services","u":"https://chenyaozhang.com/"},{"n":"Alignwesthomes","c":"Construction & Facility Management & Renovations","u":"https://www.alignwesthomes.com/"},{"n":"Aspen Building Solutions","c":"Construction & Facility Management & Renovations","u":"https://aspen-buildingsolutions.co.uk/"},{"n":"Build a Shed","c":"Construction & Facility Management & Renovations","u":"https://buildashed.ae/"},{"n":"Bwconcretesolution","c":"Construction & Facility Management & Renovations","u":"https://bwconcretesolution.com/"},{"n":"Castillosconcretebayarea","c":"Construction & Facility Management & Renovations","u":"https://castillosconcretebayarea.com/"},{"n":"Chronos Investments B.V.","c":"Construction & Facility Management & Renovations","u":"https://chronosinvestments.nl/"},{"n":"Coloradopipeexcavation","c":"Construction & Facility Management & Renovations","u":"https://coloradopipeexcavation.com/"},{"n":"Instahomestaging","c":"Construction & Facility Management & Renovations","u":"https://instahomestaging.com/"},{"n":"Lenfanthomes","c":"Construction & Facility Management & Renovations","u":"https://lenfanthomes.com/"},{"n":"Nogaj Land Co","c":"Construction & Facility Management & Renovations","u":"https://nogajlandco.com/"},{"n":"Project 1 (page title shown)","c":"Construction & Facility Management & Renovations","u":"https://taggroupfacilities.co.uk/"},{"n":"Ready Renovations","c":"Construction & Facility Management & Renovations","u":"https://myreadyrenovation.com/"},{"n":"Renovation Spray UK","c":"Construction & Facility Management & Renovations","u":"https://renovationspray.co.uk/"},{"n":"Thermalengineeringsolutions","c":"Construction & Facility Management & Renovations","u":"https://thermalengineeringsolutions.com/"},{"n":"Valjato Engineering","c":"Construction & Facility Management & Renovations","u":"https://valjato.com/"},{"n":"Ebenezer Ornamental Iron Works, Inc.","c":"Construction / Ironwork","u":"http://irondesign.art/"},{"n":"Fab Cast Solutions","c":"Construction / Manufacturing","u":"https://fabcastsolutions.com/"},{"n":"Trisynch","c":"Consultation","u":"https://trisynch.com/"},{"n":"Biobostonconsulting","c":"Consulting","u":"https://biobostonconsulting.com/"},{"n":"Bridgtonconsulting","c":"Consulting","u":"https://bridgtonconsulting.com/our-services/"},{"n":"Bananas","c":"Could not verify","u":"https://bananas.sa/"},{"n":"Familycapitaldesign","c":"Could not verify","u":"https://familycapitaldesign.com/speakers/"},{"n":"Consumer Connections","c":"Customer Support & Call Center Services","u":"https://consumer-connections.com/"},{"n":"Banisterblades","c":"E-commerce Stores","u":"https://banisterblades.com/"},{"n":"Bluewrenbaby","c":"E-commerce Stores","u":"https://bluewrenbaby.com/"},{"n":"Fruity Tees","c":"E-commerce Stores","u":"https://fruity-tees.com/"},{"n":"Jelenacents","c":"E-commerce Stores","u":"https://jelenacents.com/"},{"n":"Luxeaq","c":"E-commerce Stores","u":"https://luxeaq.com/"},{"n":"Shopstevieknight","c":"E-commerce Stores","u":"https://shopstevieknight.com/"},{"n":"Therollermoller","c":"E-commerce Stores","u":"https://therollermoller.com/"},{"n":"Trylumoradaily","c":"E-commerce Stores","u":"https://trylumoradaily.com/"},{"n":"Edge Above Academy","c":"Education","u":"https://edgeaboveacademy.com/"},{"n":"Hug Yoself & Love Yoself (HYLY)","c":"Education","u":"https://hugyoselfloveyoself.org/"},{"n":"Marcela Falcone / Marcela Teaches","c":"Education","u":"https://marcelateaches.ai/"},{"n":"Testy","c":"Education","u":"https://usetesty.com/"},{"n":"The School of the Word","c":"Education","u":"https://theschooloftheword.com/"},{"n":"Fast Arc Engineering","c":"Engineering / Welding","u":"https://fastarcengineering.com.au/"},{"n":"1Legacyac","c":"Finance, Tax & Financial Consulting","u":"https://1legacyac.com/"},{"n":"Balancesheetpros","c":"Finance, Tax & Financial Consulting","u":"https://balancesheetpros.com/"},{"n":"Checkbucks","c":"Finance, Tax & Financial Consulting","u":"https://checkbucks.cash/"},{"n":"Nationaltaxservices","c":"Finance, Tax & Financial Consulting","u":"https://nationaltaxservices.org/"},{"n":"Sovereignsecrets","c":"Finance, Tax & Financial Consulting","u":"https://sovereignsecrets.co/"},{"n":"Taxguard","c":"Finance, Tax & Financial Consulting","u":"https://taxguard.tax/"},{"n":"Blissful Charcuterie","c":"Food / Catering / Events","u":"https://blissfulcharcuteriebar.com/"},{"n":"'Iao Mind & Body Health, LLC","c":"Health, Wellness & Personal Development","u":"https://iaomindbodyhealth.com/"},{"n":"Betteroptionshealthcare","c":"Health, Wellness & Personal Development","u":"https://betteroptionshealthcare.org/"},{"n":"Cepi Allen","c":"Health, Wellness & Personal Development","u":"https://cepi-allen.com/"},{"n":"Dentist9","c":"Health, Wellness & Personal Development","u":"https://dentist9.firststopdental.com/"},{"n":"Everyday Health Co","c":"Health, Wellness & Personal Development","u":"https://everydayhealthco.com/"},{"n":"Feel to Heal Counseling","c":"Health, Wellness & Personal Development","u":"https://feeltohealcounselor.com/"},{"n":"Gardenpharmacyrx","c":"Health, Wellness & Personal Development","u":"https://gardenpharmacyrx.com/"},{"n":"Gramsinc","c":"Health, Wellness & Personal Development","u":"https://gramsinc.com/"},{"n":"Greatdentalwebsites","c":"Health, Wellness & Personal Development","u":"https://www.greatdentalwebsites.com/"},{"n":"Highway Dispos","c":"Health, Wellness & Personal Development","u":"https://high-waystores.com/"},{"n":"Interventional Radiologistja / Dr. Kurt Gabriel","c":"Health, Wellness & Personal Development","u":"https://interventionalradiologistja.com/"},{"n":"Katie Nutritionist","c":"Health, Wellness & Personal Development","u":"https://katienutritionist.com/"},{"n":"Keith Fleischer","c":"Health, Wellness & Personal Development","u":"https://keithfleischer.com/"},{"n":"Louisville Injury Rehab","c":"Health, Wellness & Personal Development","u":"https://louinjuryrehab.com/"},{"n":"Muovereokc","c":"Health, Wellness & Personal Development","u":"https://muovereokc.com/"},{"n":"Myonerv","c":"Health, Wellness & Personal Development","u":"https://myonerv.com/"},{"n":"Sadqafound","c":"Health, Wellness & Personal Development","u":"https://sadqafound.org/"},{"n":"SEAPORT PILATES","c":"Health, Wellness & Personal Development","u":"https://seaportpilatesnyc.com/"},{"n":"Teja Anand","c":"Health, Wellness & Personal Development","u":"https://tejaanand.com/"},{"n":"The Golden Mindset LLC","c":"Health, Wellness & Personal Development","u":"https://thegoldenmindsetllc.com/"},{"n":"US MED Home Health Care","c":"Health, Wellness & Personal Development","u":"https://usmedhh.com/"},{"n":"Velisselabs","c":"Health, Wellness & Personal Development","u":"https://velisselabs.com/"},{"n":"Osteo Room","c":"Healthcare","u":"https://www.osteoroom.ca/"},{"n":"Syracuseintegrativepsychiatry","c":"Healthcare","u":"https://www.syracuseintegrativepsychiatry.com/services-7"},{"n":"Gold Medal Ambulance","c":"Healthcare / Medical Transport","u":"https://gmambu.com/"},{"n":"Acecleanexteriorsllc","c":"Home Services","u":"https://acecleanexteriorsllc.com/"},{"n":"Allcleanco","c":"Home Services","u":"https://www.allcleanco.co.uk/"},{"n":"Atlas Construction","c":"Home Services","u":"https://atlasdmv.com/"},{"n":"Contrac Plumbing","c":"Home Services","u":"https://contracplumbing.com/"},{"n":"Coreservicegroupky","c":"Home Services","u":"https://coreservicegroupky.com/"},{"n":"Cornerstone Roofing","c":"Home Services","u":"https://www.cornerstoneroofing.biz/"},{"n":"Diamondshinewc","c":"Home Services","u":"https://diamondshinewc.com/"},{"n":"Dirtyboyzwastesolutions","c":"Home Services","u":"https://dirtyboyzwastesolutions.com/"},{"n":"Durachelle","c":"Home Services","u":"https://durachelle.com/"},{"n":"Elitebm","c":"Home Services","u":"https://elitebm.org/"},{"n":"Elitegaservicesllc","c":"Home Services","u":"https://elitegaservicesllc.net/home/"},{"n":"Elkstone Roofing and Construction","c":"Home Services","u":"https://elkstonegc.com/"},{"n":"Futureproof Plumbing","c":"Home Services","u":"https://futureproof-plumbing.co.uk/"},{"n":"Haulixjunkremoval","c":"Home Services","u":"https://haulixjunkremoval.com/"},{"n":"Henson & Sons","c":"Home Services","u":"https://hensonac.com/"},{"n":"Hvactechusa","c":"Home Services","u":"https://hvactechusa.com/"},{"n":"Integritycleaninggroup","c":"Home Services","u":"https://integritycleaninggroup.com/"},{"n":"Patriot USA Plumbing & Heating LLC","c":"Home Services","u":"https://www.patriotusaplumbing.com/"},{"n":"ProTec Roofing","c":"Home Services","u":"https://protecroof.com/"},{"n":"Washworkspressurecleaning","c":"Home Services","u":"https://washworkspressurecleaning.com.au/"},{"n":"Zionpaintingservices","c":"Home Services","u":"https://zionpaintingservices.com/"},{"n":"Graphitex101 Mslfx","c":"Industrial Graphics & Branding","u":"https://graphitex101-mslfx.wpcomstaging.com/"},{"n":"CK Luxe Design","c":"Interior Design & Fabrication","u":"https://ckluxedesign.com/"},{"n":"Creative Contracting Solutions","c":"Interior Design & Fabrication","u":"https://tampaccs.com/"},{"n":"Stoneman Fabrications","c":"Interior Design & Fabrication","u":"https://stonemanfabrications.com/"},{"n":"Apexclub","c":"Landing Page","u":"https://apexclub.com/"},{"n":"Hudsonintlogistics","c":"Landing Page","u":"https://hudsonintlogistics.com/"},{"n":"Insuranceupskill","c":"Landing Page","u":"https://insuranceupskill.com/"},{"n":"Jeffheasman","c":"Landing Page","u":"https://jeffheasman.com/"},{"n":"Realtordanielokc","c":"Landing Page","u":"https://realtordanielokc.com/"},{"n":"Orange Laundry Co","c":"Laundry","u":"https://orangelaundryco.com/"},{"n":"Vestra","c":"Manufacturing / Sourcing","u":"https://vestra.com.hk/"},{"n":"Baadaye Agency","c":"Marketing Agency","u":"https://baadaye-agency.webflow.io/"},{"n":"Webliftdigital","c":"Marketing Agency","u":"https://webliftdigital.com.au/"},{"n":"AGSS Memorial Foundation (Andrea Grace Soter-Simonson Memorial Foundation)","c":"Non-Profit Organizations","u":"https://agssmemorialfoundation.org/"},{"n":"Caribbean Elite Foundation","c":"Non-Profit Organizations","u":"https://caribbeanelitefoundation.org/"},{"n":"The Leigh Steinberg Foundation","c":"Non-Profit Organizations","u":"https://leighsteinbergfoundation.org/"},{"n":"Tripl3 Impact Foundation (from domain name only)","c":"Non-Profit Organizations","u":"https://tripl3impactfoundation.org/"},{"n":"Trust In Giving Foundation (TIG Foundation)","c":"Non-Profit Organizations","u":"https://trustingiving.org/"},{"n":"Emilygartistry","c":"Personal Branding / Portfolio","u":"https://emilygartistry.com/"},{"n":"Icreateyourlogo","c":"Personal Branding / Portfolio","u":"https://icreateyourlogo.com/"},{"n":"Lucidvisionfilms","c":"Personal Branding / Portfolio","u":"https://lucidvisionfilms.com/"},{"n":"Narrativeperformance","c":"Personal Branding / Portfolio","u":"https://narrativeperformance.com/"},{"n":"Tashaforpresident","c":"Personal Branding / Portfolio","u":"https://tashaforpresident.com/"},{"n":"Thesolesurvivors","c":"Personal Branding / Portfolio","u":"https://thesolesurvivors.com/"},{"n":"LifeLessons","c":"Podcast / Personal Branding","u":"https://lifelessonspodcast.com/"},{"n":"349 Liquor Store","c":"Product Showcase (Non-Ecommerce)","u":"https://349liquor.com/"},{"n":"Bradleyhomebuyers","c":"Real Estate / Lead Generation","u":"https://bradleyhomebuyers.com/"},{"n":"Dashhproperties","c":"Real Estate / Lead Generation","u":"https://dashhproperties.com/"},{"n":"Sandiegoshorttermrentals","c":"Real Estate / Lead Generation","u":"https://sandiegoshorttermrentals.com/"},{"n":"Squallcapital","c":"Real Estate / Lead Generation","u":"https://squallcapital.co.uk/"},{"n":"Theppcfirm","c":"Real Estate / Lead Generation","u":"https://theppcfirm.com/"},{"n":"Wazhomes","c":"Real Estate / Lead Generation","u":"https://wazhomes.com/"},{"n":"G.S. Realty","c":"Real Estate / Property Services","u":"https://gsrealtyprojects.com/"},{"n":"Avant Recovery Services LLC","c":"Recovery / Health Services","u":"https://avantrecoveryservices.com/"},{"n":"Firm Staffing Solutions","c":"Recruitment & Staffing","u":"https://www.firmstaffing.ca/"},{"n":"Onlinearmor","c":"Reviews & Reputation Platforms","u":"https://onlinearmor.com/"},{"n":"Qcomp","c":"Security Services","u":"https://qcomp.solutions/"},{"n":"Mountain Vault","c":"Security Services / Crypto","u":"https://mountainvault.net/"},{"n":"Saprova","c":"Service Business","u":"https://saprova.com/"},{"n":"RestoreSocial","c":"Social Media Services","u":"https://restore-social.com/"},{"n":"Force by Lyqor","c":"Sports","u":"https://forcebylyqor.com/"},{"n":"SHRED-A-BALL","c":"Sports","u":"https://shredaball.co.uk/"},{"n":"Domicovi","c":"Transport & Logistics","u":"https://domicovi.com/"},{"n":"ERMI Transportation Inc","c":"Transport & Logistics","u":"https://ermitransportation.com/"},{"n":"Killer Image","c":"Transport & Logistics","u":"https://killerimage.co/"},{"n":"Tavlitravel","c":"Travel & Tours","u":"https://tavlitravel.com.au/"},{"n":"Theoceanwhisperer","c":"Travel & Tours","u":"https://theoceanwhisperer.com/"},{"n":"Blackhomesteaderconference","c":"Wedding, Events & Entertainment","u":"https://blackhomesteaderconference.com/"},{"n":"Drccommunitynevada","c":"Wedding, Events & Entertainment","u":"https://drccommunitynevada.org/"},{"n":"Lauren And Conor","c":"Wedding, Events & Entertainment","u":"https://lauren-and-conor.com/"},{"n":"Noirsxm","c":"Wedding, Events & Entertainment","u":"https://noirsxm.com/"},{"n":"Obstreammedia","c":"Wedding, Events & Entertainment","u":"https://obstreammedia.com/"},{"n":"Thefestivalbabes","c":"Wedding, Events & Entertainment","u":"https://thefestivalbabes.com/"},{"n":"Velvettableeventdesign","c":"Wedding, Events & Entertainment","u":"https://velvettableeventdesign.com/"}];
+
+        var PAGE_SIZE = 12;
+        var SERVICES = ["all", "web", "mobile", "software"];
+
+        /* Industries derived from the data: name + count, most projects first. */
+        var INDUSTRIES = (function () {
+          var counts = {};
+          PROJECTS.forEach(function (p) { counts[p.c] = (counts[p.c] || 0) + 1; });
+          return Object.keys(counts).map(function (name) {
+            return { name: name, count: counts[name] };
+          }).sort(function (a, b) {
+            return b.count - a.count || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+          });
+        })();
+
+        function slugify(s) {
+          return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        }
+        var industryBySlug = {};
+        INDUSTRIES.forEach(function (ind) { industryBySlug[slugify(ind.name)] = ind.name; });
+
+        function domainOf(url) {
+          try { return new URL(url).hostname.replace(/^www\./, ""); }
+          catch (e) { return url; }
+        }
+        function firstLetter(name) {
+          var m = name.replace(/^[^A-Za-z0-9]+/, "").charAt(0);
+          return m ? m.toUpperCase() : "?";
+        }
+        function esc(s) {
+          return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        /* ---------- Filter state ---------- */
+        var state = { service: "all", industry: null, query: "" };
+        var filtered = [];
+        var shown = 0;
+
+        var grid = document.getElementById("grid");
+        var emptyState = document.getElementById("emptyState");
+        var countNum = document.getElementById("resultCount");
+        var countLabel = document.getElementById("resultLabel");
+        var loadNote = document.getElementById("loadNote");
+        var chipsEl = document.getElementById("chips");
+        var searchInput = document.getElementById("searchInput");
+
+        function computeFiltered() {
+          var q = state.query.trim().toLowerCase();
+          return PROJECTS.filter(function (p) {
+            /* Every project in the list is a website: "web" keeps all,
+               "mobile"/"software" honestly match none. */
+            if (state.service === "mobile" || state.service === "software") return false;
+            if (state.industry && p.c !== state.industry) return false;
+            if (q && p.n.toLowerCase().indexOf(q) === -1 && p.c.toLowerCase().indexOf(q) === -1) return false;
+            return true;
+          });
+        }
+
+        function cardHTML(p) {
+          return '<a class="card" href="' + esc(p.u) + '" target="_blank" rel="noopener">' +
+            '<span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>' +
+            '<div class="tile" aria-hidden="true">' +
+              '<div class="tile-chrome"><span class="tile-dots"><i></i><i></i><i></i></span><span class="tile-addr">' + esc(domainOf(p.u)) + '</span></div>' +
+              '<span class="badge badge-svc">WEB</span>' +
+              '<span class="badge badge-live">LIVE SITE</span>' +
+              '<span class="tile-letter">' + esc(firstLetter(p.n)) + '</span>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<h2 class="card-title">' + esc(p.n) + '</h2>' +
+              '<p class="card-cat">' + esc(p.c) + '</p>' +
+            '</div>' +
+          '</a>';
+        }
+
+        function renderMore() {
+          var next = filtered.slice(shown, shown + PAGE_SIZE);
+          if (!next.length) return;
+          var html = "";
+          next.forEach(function (p) { html += cardHTML(p); });
+          grid.insertAdjacentHTML("beforeend", html);
+          shown += next.length;
+          if (shown < filtered.length) {
+            loadNote.hidden = false;
+            loadNote.textContent = "Showing " + shown + " of " + filtered.length + " — scroll for more";
+          } else {
+            loadNote.hidden = filtered.length === 0;
+            loadNote.textContent = filtered.length ? "All " + filtered.length + " projects shown" : "";
+          }
+        }
+
+        function renderChips() {
+          var html = "";
+          if (state.service !== "all") {
+            var label = state.service.charAt(0).toUpperCase() + state.service.slice(1);
+            html += '<span class="chip">' + esc(label) + '<button type="button" data-clear="service" aria-label="Remove ' + esc(label) + ' filter">×</button></span>';
+          }
+          if (state.industry) {
+            html += '<span class="chip">' + esc(state.industry) + '<button type="button" data-clear="industry" aria-label="Remove industry filter">×</button></span>';
+          }
+          chipsEl.innerHTML = html;
+        }
+
+        function syncServicePills() {
+          var btns = document.querySelectorAll(".svc-btn");
+          btns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-service") === state.service ? "true" : "false");
+          });
+        }
+
+        var industryBtn = document.getElementById("industryBtn");
+        var industryBtnLabel = document.getElementById("industryBtnLabel");
+        var industryPanel = document.getElementById("industryPanel");
+        var industryList = document.getElementById("industryList");
+        var industrySearch = document.getElementById("industrySearch");
+        var industryFoot = document.getElementById("industryFoot");
+
+        function syncIndustryUI() {
+          industryBtnLabel.textContent = state.industry ? "Industry: " + state.industry : "All industries";
+          var opts = industryList.querySelectorAll(".ind-option");
+          opts.forEach(function (o) {
+            var val = o.getAttribute("data-value");
+            var sel = (val === "" && !state.industry) || val === state.industry;
+            o.classList.toggle("selected", sel);
+            o.setAttribute("aria-selected", sel ? "true" : "false");
+          });
+        }
+
+        function renderIndustryList() {
+          var q = industrySearch.value.trim().toLowerCase();
+          var html = "";
+          var visible = 0;
+          function optionHTML(name, count, value) {
+            return '<button type="button" role="option" class="ind-option" data-value="' + esc(value) + '" aria-selected="false">' +
+              '<span class="ind-name">' + esc(name) + '</span>' +
+              '<span class="ind-count">(' + count + ')</span>' +
+              '<svg class="ind-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+            '</button>';
+          }
+          if (!q || "all industries".indexOf(q) !== -1) {
+            html += optionHTML("All industries", PROJECTS.length, "");
+          }
+          INDUSTRIES.forEach(function (ind) {
+            if (q && ind.name.toLowerCase().indexOf(q) === -1) return;
+            visible++;
+            html += optionHTML(ind.name, ind.count, ind.name);
+          });
+          if (!html) html = '<div class="ind-empty">No industries match your search.</div>';
+          industryList.innerHTML = html;
+          industryFoot.textContent = "Showing " + visible + " industries. Scroll to see more.";
+          syncIndustryUI();
+        }
+
+        function writeHash() {
+          var parts = [];
+          if (state.service !== "all") parts.push("service=" + state.service);
+          if (state.industry) parts.push("industry=" + slugify(state.industry));
+          var url = parts.length ? "#" + parts.join("&") : window.location.pathname + window.location.search;
+          try { history.replaceState(null, "", url); } catch (e) {}
+        }
+
+        function applyFilters(writeToHash) {
+          filtered = computeFiltered();
+          shown = 0;
+          grid.innerHTML = "";
+          countNum.textContent = filtered.length;
+          countLabel.textContent = filtered.length === 1 ? "project match" : "projects match";
+          emptyState.hidden = filtered.length !== 0;
+          syncServicePills();
+          syncIndustryUI();
+          renderChips();
+          renderMore();
+          if (writeToHash) writeHash();
+        }
+
+        /* ---------- Service pills ---------- */
+        document.querySelectorAll(".svc-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.service = btn.getAttribute("data-service");
+            applyFilters(true);
+          });
+        });
+
+        /* ---------- Chips ---------- */
+        chipsEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-clear]");
+          if (!btn) return;
+          if (btn.getAttribute("data-clear") === "service") state.service = "all";
+          if (btn.getAttribute("data-clear") === "industry") state.industry = null;
+          applyFilters(true);
+        });
+
+        /* ---------- Industry dropdown ---------- */
+        function openPanel() {
+          industryPanel.hidden = false;
+          industryBtn.setAttribute("aria-expanded", "true");
+          renderIndustryList();
+          setTimeout(function () { industrySearch.focus(); }, 0);
+        }
+        function closePanel() {
+          industryPanel.hidden = true;
+          industryBtn.setAttribute("aria-expanded", "false");
+        }
+        industryBtn.addEventListener("click", function () {
+          if (industryPanel.hidden) openPanel(); else closePanel();
+        });
+        document.addEventListener("click", function (e) {
+          if (!industryPanel.hidden && !e.target.closest(".industry-wrap")) closePanel();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !industryPanel.hidden) { closePanel(); industryBtn.focus(); }
+        });
+        industrySearch.addEventListener("input", renderIndustryList);
+        industryList.addEventListener("click", function (e) {
+          var opt = e.target.closest(".ind-option");
+          if (!opt) return;
+          var val = opt.getAttribute("data-value");
+          state.industry = val === "" ? null : val;
+          closePanel();
+          applyFilters(true);
+        });
+
+        /* ---------- Project search (live, no URL change) ---------- */
+        searchInput.addEventListener("input", function () {
+          state.query = searchInput.value;
+          applyFilters(false);
+        });
+
+        /* ---------- Clear all ---------- */
+        document.getElementById("clearFilters").addEventListener("click", function () {
+          state.service = "all";
+          state.industry = null;
+          state.query = "";
+          searchInput.value = "";
+          applyFilters(true);
+        });
+
+        /* ---------- Infinite scroll ---------- */
+        var sentinel = document.getElementById("sentinel");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) renderMore();
+          }, { rootMargin: "700px 0px" });
+          io.observe(sentinel);
+        } else {
+          window.addEventListener("scroll", function () {
+            if (window.innerHeight + window.scrollY > document.body.offsetHeight - 700) renderMore();
+          });
+        }
+
+        /* ---------- Hash deep links ---------- */
+        function readHash() {
+          var h = window.location.hash.replace(/^#/, "");
+          var next = { service: "all", industry: null };
+          if (h) {
+            h.split("&").forEach(function (pair) {
+              var kv = pair.split("=");
+              if (kv.length !== 2) return;
+              var key = kv[0], val = decodeURIComponent(kv[1]);
+              if (key === "service" && SERVICES.indexOf(val) !== -1) next.service = val;
+              if (key === "industry" && industryBySlug[val]) next.industry = industryBySlug[val];
+            });
+          }
+          state.service = next.service;
+          state.industry = next.industry;
+          applyFilters(false);
+        }
+        window.addEventListener("hashchange", readHash);
+        readHash();
+      })();
+    </script>
+  </body>
+</html>
