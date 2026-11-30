@@ -164,7 +164,12 @@
       .count-line .count-label { font-size: 17px; font-weight: 600; color: var(--body); }
 
       /* ---------- Filter bar (white pill, sticky) ---------- */
-      .filter-zone { position: sticky; top: 12px; z-index: 45; padding: 10px 0 4px; }
+      /* Sticky lives on the outer wrap: its parent is <main> (full page
+         height), so the bar can travel the whole scroll. Sticky on
+         .filter-zone alone could not travel — its parent wrap is only
+         as tall as the bar itself, so it scrolled away with the page. */
+      .filter-sticky { position: sticky; top: 12px; z-index: 45; }
+      .filter-zone { padding: 10px 0 4px; }
       .filter-bar {
         position: relative;
         background: #ffffff; border: 1px solid #e2eaf0; border-radius: 999px;
@@ -502,7 +507,7 @@
       </section>
 
       <!-- ================= Filter bar (sticky) ================= -->
-      <div class="wrap">
+      <div class="wrap filter-sticky">
         <div class="filter-zone">
           <div class="filter-bar" role="group" aria-label="Filter projects">
             <div class="svc-pills" role="group" aria-label="Filter by service">
@@ -758,7 +763,13 @@
 
         function renderMore() {
           var next = filtered.slice(shown, shown + PAGE_SIZE);
-          if (!next.length) return;
+          if (!next.length) {
+            /* Nothing (more) to render — never leave a stale count line:
+               hide it when the filter matched 0 projects. */
+            loadNote.hidden = filtered.length === 0;
+            loadNote.textContent = filtered.length ? "All " + filtered.length + " projects shown" : "";
+            return;
+          }
           var html = "";
           next.forEach(function (p) { html += cardHTML(p); });
           grid.insertAdjacentHTML("beforeend", html);
@@ -849,6 +860,8 @@
           countNum.textContent = filtered.length;
           countLabel.textContent = filtered.length === 1 ? "project match" : "projects match";
           emptyState.hidden = filtered.length !== 0;
+          loadNote.hidden = true;
+          loadNote.textContent = "";
           syncServicePills();
           syncIndustryUI();
           renderChips();
