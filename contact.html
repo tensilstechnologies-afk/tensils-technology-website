@@ -347,11 +347,18 @@
         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
       }
       .rail a {
-        width: 42px; height: 42px; border-radius: 50%; color: #c8d6e4;
+        width: 52px; height: 52px; border-radius: 50%; color: #c8d6e4;
         display: flex; align-items: center; justify-content: center; text-decoration: none;
       }
       .rail a:hover { background: rgba(2, 192, 167, 0.18); color: var(--teal); }
-      .rail svg { width: 20px; height: 20px; }
+      .rail svg { width: 24px; height: 24px; }
+      .rail a.rail-fiverr { background: #1DBF73; color: #fff; }
+      .rail a.rail-fiverr:hover { background: #17a563; color: #fff; }
+      .rail a.rail-fiverr span { font-size: 13px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+      .rail a.rail-whatsapp { background: #25D366; color: #fff; }
+      .rail a.rail-whatsapp:hover { background: #1eb856; color: #fff; }
+      .rail a.rail-linkedin { background: #0A66C2; color: #fff; }
+      .rail a.rail-linkedin:hover { background: #0958a8; color: #fff; }
 
       /* ---------- Responsive ---------- */
       @media (max-width: 1020px) {
@@ -403,7 +410,7 @@
     <!-- ================= Header (stays dark in both modes) ================= -->
     <header class="site-header">
       <div class="wrap header-in">
-        <a class="logo" href="https://tensils-technology-website.vercel.app/" aria-label="Tensils Technology — home">
+        <a class="logo" href="/" aria-label="Tensils Technology — home">
           <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <circle cx="24" cy="24" r="21" stroke="#02C0A7" stroke-width="3"/>
             <path d="M15 17 L24 25 L33 17" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -413,10 +420,10 @@
         </a>
 
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-          <a href="https://tensils-technology-website.vercel.app/">Home</a>
-          <a href="https://tensils-technology-website.vercel.app/services.html">Services</a>
+          <a href="/">Home</a>
+          <a href="/services.html">Services</a>
           <a href="/portfolio.html">Portfolio</a>
-          <a href="#" class="active" aria-current="page">Contact</a>
+          <a href="/contact.html" class="active" aria-current="page">Contact</a>
         </nav>
 
         <div class="header-actions">
@@ -444,7 +451,7 @@
       <section class="hero">
         <div class="wrap">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="https://tensils-technology-website.vercel.app/">Home</a>
+            <a href="/">Home</a>
             <span class="sep" aria-hidden="true">/</span>
             <span class="current" aria-current="page">Contact Us</span>
           </nav>
@@ -642,7 +649,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="logo" href="https://tensils-technology-website.vercel.app/" aria-label="Tensils Technology — home">
+            <a class="logo" href="/" aria-label="Tensils Technology — home">
               <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                 <circle cx="24" cy="24" r="21" stroke="#02C0A7" stroke-width="3"/>
                 <path d="M15 17 L24 25 L33 17" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--heading)"/>
@@ -655,22 +662,22 @@
           <div>
             <h3 class="footer-h">Explore</h3>
             <ul class="footer-links">
-              <li><a href="https://tensils-technology-website.vercel.app/">Home</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">Services</a></li>
+              <li><a href="/">Home</a></li>
+              <li><a href="/services.html">Services</a></li>
               <li><a href="/portfolio.html">Portfolio</a></li>
-              <li><a href="#" aria-current="page">Contact</a></li>
+              <li><a href="/contact.html" aria-current="page">Contact</a></li>
             </ul>
           </div>
           <div>
             <h3 class="footer-h">Services</h3>
             <ul class="footer-links">
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">WordPress</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">Shopify</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">Web Development</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">SEO</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">ERP</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">Business Dashboard</a></li>
-              <li><a href="https://tensils-technology-website.vercel.app/services.html">Management Systems</a></li>
+              <li><a href="/services.html">WordPress</a></li>
+              <li><a href="/services.html">Shopify</a></li>
+              <li><a href="/services.html">Web Development</a></li>
+              <li><a href="/services.html">SEO</a></li>
+              <li><a href="/services.html">ERP</a></li>
+              <li><a href="/services.html">Business Dashboard</a></li>
+              <li><a href="/services.html">Management Systems</a></li>
             </ul>
           </div>
           <div>
@@ -700,14 +707,14 @@
 
     <!-- ================= Floating contact rail (stays dark in both modes) ================= -->
     <div class="rail" aria-label="Quick contact">
-      <a href="tel:+923492836687" aria-label="Call Tensils Technology">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <a class="rail-fiverr" href="https://www.fiverr.com/" target="_blank" rel="noopener" aria-label="Fiverr">
+        <span aria-hidden="true">fiverr</span>
       </a>
-      <a href="https://wa.me/923492836687" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <a class="rail-whatsapp" href="https://wa.me/923492836687" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       </a>
-      <a href="mailto:tensilstechnologies@gmail.com" aria-label="Email Tensils Technology">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      <a class="rail-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
       </a>
     </div>
 
