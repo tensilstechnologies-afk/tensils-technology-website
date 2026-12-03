@@ -297,7 +297,7 @@
       /* ----- Hero visual: cycling view layers (orbit / code / dashboard) ----- */
       .hv-view {
         position: absolute; inset: 0; opacity: 0; pointer-events: none;
-        transition: opacity 0.6s ease;
+        transition: opacity 0.35s ease;
       }
       .hv-view.hv-active { opacity: 1; }
       .hero-visual .hv-view:not(.hv-active) * { animation-play-state: paused !important; }
@@ -330,14 +330,14 @@
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         font-size: 12px; line-height: 1.8; color: #d7e6f7;
       }
-      .hv-line { opacity: 0; animation: hvType 6s linear infinite; }
+      .hv-line { opacity: 0; animation: hvType 1.9s linear infinite; }
       .hv-line:nth-child(1) { animation-delay: 0s; }
-      .hv-line:nth-child(2) { animation-delay: 0.22s; }
-      .hv-line:nth-child(3) { animation-delay: 0.44s; }
-      .hv-line:nth-child(4) { animation-delay: 0.66s; }
-      .hv-line:nth-child(5) { animation-delay: 0.88s; }
-      .hv-line:nth-child(6) { animation-delay: 1.1s; }
-      .hv-line:nth-child(7) { animation-delay: 1.32s; }
+      .hv-line:nth-child(2) { animation-delay: 0.09s; }
+      .hv-line:nth-child(3) { animation-delay: 0.18s; }
+      .hv-line:nth-child(4) { animation-delay: 0.27s; }
+      .hv-line:nth-child(5) { animation-delay: 0.36s; }
+      .hv-line:nth-child(6) { animation-delay: 0.45s; }
+      .hv-line:nth-child(7) { animation-delay: 0.54s; }
       .tk-kw { color: #c084fc; }
       .tk-str { color: #4ade80; }
       .tk-fn { color: #38c6ff; }
@@ -417,17 +417,17 @@
       .hv-line-path {
         stroke-dasharray: 360; stroke-dashoffset: 360;
         filter: drop-shadow(0 0 6px rgba(0, 172, 254, 0.45));
-        animation: hvDraw 5.5s ease-in-out infinite;
+        animation: hvDraw 1.9s ease-in-out infinite;
       }
-      .hv-area { opacity: 0; animation: hvAreaIn 5.5s ease-in-out infinite; }
+      .hv-area { opacity: 0; animation: hvAreaIn 1.9s ease-in-out infinite; }
       .hv-pt {
         opacity: 0; transform-box: fill-box; transform-origin: center;
-        animation: hvPt 5.5s ease-in-out infinite;
+        animation: hvPt 1.9s ease-in-out infinite;
       }
-      .hv-pt-1 { animation-delay: 0.7s; }
-      .hv-pt-2 { animation-delay: 1.35s; }
-      .hv-pt-3 { animation-delay: 2s; }
-      .hv-pt-4 { animation-delay: 2.55s; }
+      .hv-pt-1 { animation-delay: 0.24s; }
+      .hv-pt-2 { animation-delay: 0.47s; }
+      .hv-pt-3 { animation-delay: 0.69s; }
+      .hv-pt-4 { animation-delay: 0.88s; }
       .hv-bars {
         display: flex; align-items: flex-end; gap: 7px; height: 46px;
         margin-top: 12px; padding-top: 12px;
@@ -435,15 +435,15 @@
       }
       .hv-bars span {
         flex: 1; border-radius: 5px 5px 2px 2px; transform-origin: bottom;
-        animation: hvBar 2.6s ease-in-out infinite alternate;
+        animation: hvBar 1.9s ease-in-out infinite alternate;
       }
       .hv-bars span:nth-child(1) { height: 45%; background: linear-gradient(180deg, #38c6ff, rgba(0, 172, 254, 0.35)); animation-delay: 0s; }
-      .hv-bars span:nth-child(2) { height: 68%; background: linear-gradient(180deg, #2dd4bf, rgba(45, 212, 191, 0.35)); animation-delay: -0.35s; }
-      .hv-bars span:nth-child(3) { height: 55%; background: linear-gradient(180deg, #60a5fa, rgba(37, 99, 235, 0.35)); animation-delay: -0.7s; }
-      .hv-bars span:nth-child(4) { height: 82%; background: linear-gradient(180deg, #a78bfa, rgba(123, 47, 247, 0.35)); animation-delay: -1.05s; }
-      .hv-bars span:nth-child(5) { height: 62%; background: linear-gradient(180deg, #818cf8, rgba(99, 102, 241, 0.35)); animation-delay: -1.4s; }
-      .hv-bars span:nth-child(6) { height: 92%; background: linear-gradient(180deg, #f472b6, rgba(236, 72, 153, 0.35)); animation-delay: -1.75s; }
-      .hv-bars span:nth-child(7) { height: 74%; background: linear-gradient(180deg, #c084fc, rgba(168, 85, 247, 0.35)); animation-delay: -2.1s; }
+      .hv-bars span:nth-child(2) { height: 68%; background: linear-gradient(180deg, #2dd4bf, rgba(45, 212, 191, 0.35)); animation-delay: -0.26s; }
+      .hv-bars span:nth-child(3) { height: 55%; background: linear-gradient(180deg, #60a5fa, rgba(37, 99, 235, 0.35)); animation-delay: -0.51s; }
+      .hv-bars span:nth-child(4) { height: 82%; background: linear-gradient(180deg, #a78bfa, rgba(123, 47, 247, 0.35)); animation-delay: -0.77s; }
+      .hv-bars span:nth-child(5) { height: 62%; background: linear-gradient(180deg, #818cf8, rgba(99, 102, 241, 0.35)); animation-delay: -1.02s; }
+      .hv-bars span:nth-child(6) { height: 92%; background: linear-gradient(180deg, #f472b6, rgba(236, 72, 153, 0.35)); animation-delay: -1.28s; }
+      .hv-bars span:nth-child(7) { height: 74%; background: linear-gradient(180deg, #c084fc, rgba(168, 85, 247, 0.35)); animation-delay: -1.53s; }
 
       @keyframes hvFloatY { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(6px); } }
       @keyframes hvType { 0% { opacity: 0; transform: translateX(-7px); } 3% { opacity: 1; transform: translateX(0); } 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
@@ -1476,17 +1476,50 @@
     </script>
     <script>
       /* ---------- Hero visual cycler (orbit -> code -> dashboard) ---------- */
+      /* Wall-clock driven and self-healing: the visible scene is derived
+         from elapsed time, so delayed or throttled ticks can never stretch
+         the cycle — every scene shows for exactly SCENE_MS and the orbit
+         returns every SCENE_MS * views.length. */
       (function () {
         "use strict";
         var views = document.querySelectorAll(".hero-visual .hv-view");
         if (views.length < 2) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        var idx = 0;
-        setInterval(function () {
-          views[idx].classList.remove("hv-active");
-          idx = (idx + 1) % views.length;
-          views[idx].classList.add("hv-active");
-        }, 2000);
+        var SCENE_MS = 2000;
+        var t0 = Date.now();
+        var current = -1;
+
+        /* Restart a view's staged animations from frame zero so a scene
+           never appears half-typed or half-drawn when it fades in. */
+        function restartAnims(view) {
+          var els = view.querySelectorAll(".hv-line, .hv-line-path, .hv-area, .hv-pt, .hv-bars span");
+          var i;
+          for (i = 0; i < els.length; i++) els[i].style.animation = "none";
+          void view.offsetWidth; /* force reflow so the reset takes hold */
+          for (i = 0; i < els.length; i++) els[i].style.animation = "";
+        }
+
+        function activate(idx) {
+          for (var i = 0; i < views.length; i++) {
+            if (i === idx) views[i].classList.add("hv-active");
+            else views[i].classList.remove("hv-active");
+          }
+          restartAnims(views[idx]);
+          current = idx;
+        }
+
+        function tick() {
+          var idx = Math.floor((Date.now() - t0) / SCENE_MS) % views.length;
+          if (idx !== current) activate(idx);
+          /* Wake up shortly after the next 2s boundary (plus a small
+             buffer) so the swap lands on time even after throttling. */
+          var elapsed = Date.now() - t0;
+          var toNext = SCENE_MS - (elapsed % SCENE_MS) + 30;
+          setTimeout(tick, Math.min(toNext, 250));
+        }
+
+        activate(0);
+        tick();
       })();
     </script>
   </body>
