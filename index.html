@@ -8,7 +8,7 @@
 <title>ADNXA | Web Development Agency in New York</title>
 <meta name="description" content="ADNXA — Advancing Digital Next-Generation Excellence. Web development agency in New York: WordPress, Shopify, ERP, SEO and business dashboards." />
 <meta property="og:title" content="ADNXA | Web Development Agency in New York" />
-<meta property="og:description" content="ADNXA builds WordPress websites, Shopify stores, ERP software, business dashboards &amp; SEO services for growing businesses. 100+ projects delivered." />
+<meta property="og:description" content="ADNXA builds WordPress websites, Shopify stores, ERP software, business dashboards &amp; SEO services for growing businesses. 150+ projects delivered." />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://tensils-technology-website.vercel.app/" />
 <meta property="og:url" content="https://tensils-technology-website.vercel.app/" />
@@ -157,7 +157,7 @@ nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .hstats{display:flex;gap:clamp(28px,5vw,72px);flex-wrap:wrap}
 .hstat b{font-family:'Sora';font-size:clamp(46px,5vw,68px);font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:flex-start}
 .hstat b sup{color:var(--teal);font-size:.55em;margin-top:4px}
-.hstat span{display:block;color:var(--muted);font-size:13.5px;margin-top:8px}
+.hstat>span{display:block;color:var(--muted);font-size:13.5px;margin-top:8px}
 .hero-note{color:var(--muted2);font-size:13.5px;max-width:230px;text-align:right}
 @media(max-width:700px){.hero-note{display:none}}
 /* ---------- HERO ENTRANCE ---------- */
@@ -179,7 +179,7 @@ nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .intro-cube{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(400px,32vw);pointer-events:none;z-index:1}
 .cube-float{animation:cubeFloat 6s ease-in-out infinite}
 .cube-scene{width:100%;aspect-ratio:1;perspective:1000px;display:grid;place-items:center}
-.cube{position:relative;width:210px;height:210px;transform-style:preserve-3d;animation:cubeSpin 16s linear infinite}
+.cube{position:relative;width:210px;height:210px;transform-style:preserve-3d;animation:cubeSpin 10s linear infinite}
 .cube-face{position:absolute;inset:0;border:1.5px solid rgba(139,146,255,.9);background:linear-gradient(135deg,rgba(0,172,254,.16),rgba(123,47,247,.12) 55%,rgba(0,172,254,.06));box-shadow:inset 0 0 34px rgba(0,172,254,.30),inset 0 0 64px rgba(123,47,247,.20)}
 .cube-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%)}
 .cube-face.f-front{transform:translateZ(105px)}
@@ -188,6 +188,10 @@ nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .cube-face.f-left{transform:rotateY(-90deg) translateZ(105px)}
 .cube-face.f-top{transform:rotateX(90deg) translateZ(105px)}
 .cube-face.f-bottom{transform:rotateX(-90deg) translateZ(105px)}
+.cube-face.f-front{border-color:rgba(0,172,254,.95);box-shadow:inset 0 0 34px rgba(0,172,254,.48),inset 0 0 64px rgba(123,47,247,.18),0 0 22px rgba(0,172,254,.35)}
+.cube-face.f-right{background:linear-gradient(135deg,rgba(123,47,247,.26),rgba(0,172,254,.10) 55%,rgba(123,47,247,.16));border-color:rgba(158,110,255,.9);box-shadow:inset 0 0 34px rgba(123,47,247,.44),inset 0 0 64px rgba(0,172,254,.16)}
+.cube-face.f-top{background:linear-gradient(135deg,rgba(190,235,255,.30),rgba(0,172,254,.14) 55%,rgba(123,47,247,.10));box-shadow:inset 0 0 34px rgba(0,172,254,.22),inset 0 0 64px rgba(123,47,247,.12)}
+.cube-face.f-back,.cube-face.f-left,.cube-face.f-bottom{background:linear-gradient(135deg,rgba(0,172,254,.09),rgba(123,47,247,.07) 55%,rgba(0,172,254,.04));border-color:rgba(120,128,220,.6);box-shadow:inset 0 0 30px rgba(0,172,254,.18),inset 0 0 54px rgba(123,47,247,.12)}
 @keyframes cubeSpin{from{transform:rotateX(-16deg) rotateY(0deg)}to{transform:rotateX(-16deg) rotateY(360deg)}}
 @keyframes cubeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 .cube-shadow{width:58%;height:26px;margin:10px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,172,254,.35),transparent);filter:blur(6px)}
@@ -697,7 +701,7 @@ img.pre-word{height:76px;width:auto;border-radius:12px;background:#01021E;paddin
     </div>
   </div>
   <div class="foot-big" aria-hidden="true">ADNXA</div>
-  <div class="wrap"><div class="foot-bottom"><span>© 2026 ADNXA. All rights reserved.</span><span>100+ projects delivered · New York → Worldwide</span></div></div>
+  <div class="wrap"><div class="foot-bottom"><span>© 2026 ADNXA. All rights reserved.</span><span>150+ projects delivered · New York → Worldwide</span></div></div>
 </footer>
 
 <!-- FLOATING RAIL -->
@@ -860,6 +864,9 @@ document.querySelectorAll('#mainNav a').forEach(function(a){a.addEventListener('
   }
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
+  window.addEventListener('pageshow',update);
+  window.addEventListener('load',update);
+  if(document.fonts && document.fonts.ready){document.fonts.ready.then(update);}
   update();
   document.getElementById('skipIntro').addEventListener('click',function(){
     window.scrollTo({top:intro.offsetTop+intro.offsetHeight-window.innerHeight+80,behavior:'smooth'});

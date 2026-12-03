@@ -238,7 +238,7 @@
       .service{
         position:relative;
         min-height:88vh; display:flex; align-items:center;
-        padding:3rem 0;
+        padding:3rem 1.8rem;
         opacity:.28; transition:opacity .7s ease;
       }
       .service.is-active{ opacity:1; }
@@ -386,7 +386,7 @@
         .services-layout{ display:block; }
         .svc-stage{ height:auto; padding:.9rem 0 1.1rem; background:var(--bg); z-index:5; }
         .stage-panel{ aspect-ratio:16/10.5; }
-        .service{ min-height:0; padding:2.4rem 0; }
+        .service{ min-height:0; padding:2.4rem 1.4rem; }
         .steps{ grid-template-columns:1fr; gap:2.2rem; }
         .steps::before{ left:8px; right:auto; top:0; bottom:0; width:2px; height:auto; background:linear-gradient(180deg, #00ACFE, rgba(123,47,247,.10)); }
         .step{ padding-top:0; padding-left:2.4rem; }
@@ -484,7 +484,7 @@
 
         <div class="stats">
           <div class="stat">
-            <div class="num">100<em>+</em></div>
+            <div class="num">150<em>+</em></div>
             <div class="lbl">Projects delivered</div>
           </div>
           <div class="stat">
@@ -819,16 +819,29 @@
         svcItems.forEach(function (item, i) { item.classList.toggle('is-active', i === idx); });
         stageLayers.forEach(function (layer, i) { layer.classList.toggle('is-active', i === idx); });
       }
+      function mostVisibleServiceIndex() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var bestIdx = 0;
+        var bestVis = -1;
+        svcItems.forEach(function (item, i) {
+          var r = item.getBoundingClientRect();
+          var vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+          if (vis > bestVis) { bestVis = vis; bestIdx = i; }
+        });
+        return bestIdx;
+      }
+      function refreshActiveService() {
+        if (!svcItems.length) return;
+        setActiveService(mostVisibleServiceIndex());
+      }
       if ('IntersectionObserver' in window && svcItems.length) {
-        var svcIO = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActiveService(Number(entry.target.getAttribute('data-index')));
-            }
-          });
-        }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+        var svcIO = new IntersectionObserver(function () {
+          refreshActiveService();
+        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
         svcItems.forEach(function (item) { svcIO.observe(item); });
       }
+      refreshActiveService();
+      window.addEventListener('resize', refreshActiveService);
     </script>
   </body>
 </html>
