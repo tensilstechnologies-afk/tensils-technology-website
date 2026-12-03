@@ -262,6 +262,12 @@
       }
       .step-title { font-size: 19px; font-weight: 700; margin: 0 0 8px; }
       .step p { margin: 0; font-size: 15px; }
+      .steps-fill { position: absolute; top: 9px; left: 4%; height: 2px; width: 0; background: linear-gradient(90deg, #00acfe, #7b2ff7); border-radius: 2px; box-shadow: 0 0 10px rgba(0,172,254,.8), 0 0 22px rgba(123,47,247,.5); z-index: 0; transition: width 1.6s ease; pointer-events: none; }
+      .steps-traveller { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #00acfe 45%, #7b2ff7 100%); box-shadow: 0 0 12px 4px rgba(0,172,254,.8), 0 0 30px 10px rgba(123,47,247,.5); transform: translate(-50%,-50%); transition: left 1.8s ease-in-out, top 1.8s ease-in-out; z-index: 2; pointer-events: none; }
+      .step { transition: box-shadow .6s ease; border-radius: 16px; }
+      .step.active { box-shadow: 0 0 0 1px rgba(0,172,254,.35), 0 0 34px rgba(123,47,247,.28); }
+      .step .node { transition: box-shadow .5s ease, transform .5s ease; }
+      .step.active .node { box-shadow: 0 0 0 3px #00acfe, 0 0 24px 6px rgba(0,172,254,.75), 0 0 44px 12px rgba(123,47,247,.45); transform: scale(1.15); }
 
       /* ---------- Form + office ---------- */
       .contact-grid { display: grid; grid-template-columns: 45fr 55fr; gap: 26px; padding-bottom: 96px; align-items: start; }
@@ -410,6 +416,7 @@
         .cards { grid-template-columns: repeat(2, 1fr); }
         .steps { grid-template-columns: repeat(2, 1fr); gap: 36px 28px; }
         .steps::before { display: none; }
+        .steps-fill, .steps-traveller { display: none; }
         .contact-grid { grid-template-columns: 1fr; }
         .footer-grid { grid-template-columns: 1fr 1fr; }
       }
@@ -436,6 +443,8 @@
           display: block; top: 10px; bottom: 10px; left: 9px; right: auto; width: 2px; height: auto;
           background: linear-gradient(180deg, rgba(0,172,254,.12), #00acfe 30%, #7b2ff7 70%, rgba(123,47,247,.12));
         }
+        .steps-fill { display: block; left: 9px; top: 10px; width: 2px; height: 0; background: linear-gradient(180deg, #00acfe, #7b2ff7); transition: height 1.6s ease; }
+        .steps-traveller { display: block; }
         .hero { padding: 52px 0 44px; }
         .form-card { padding: 26px 20px; }
         .office-card { padding: 24px 20px; }
@@ -449,6 +458,9 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; }
+        .steps-traveller, .steps-fill { display: none; }
+        .step .node { box-shadow: 0 0 0 3px #00acfe, 0 0 24px 6px rgba(0,172,254,.75), 0 0 44px 12px rgba(123,47,247,.45); }
+        .step { box-shadow: 0 0 0 1px rgba(0,172,254,.35), 0 0 34px rgba(123,47,247,.28); }
       }
     </style>
   </head>
@@ -569,6 +581,8 @@
           <p>No pressure and no obligation. You tell us what you need, we come back with honest answers — and only then do we talk about building anything.</p>
         </div>
         <div class="steps">
+          <div class="steps-fill" aria-hidden="true"></div>
+          <div class="steps-traveller" aria-hidden="true"></div>
           <div class="step">
             <div class="node" aria-hidden="true"></div>
             <div class="when">Same day</div>
@@ -980,6 +994,68 @@
             "Message:\n" + message;
           status.textContent = "Opening WhatsApp with your message ready to send…";
           window.open("https://wa.me/923208000210?text=" + encodeURIComponent(text), "_blank", "noopener");
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var container = document.querySelector(".steps");
+        if (!container) return;
+        var steps = container.querySelectorAll(".step");
+        if (!steps.length) return;
+        var fill = container.querySelector(".steps-fill");
+        var traveller = container.querySelector(".steps-traveller");
+        var current = 0;
+        var resizeTimer = null;
+
+        function position(i) {
+          var vw = window.innerWidth;
+          if (vw > 560 && vw <= 1020) return;
+          var step = steps[i];
+          if (!step) return;
+          var node = step.querySelector(".node");
+          if (!node) return;
+          var cRect = container.getBoundingClientRect();
+          var nRect = node.getBoundingClientRect();
+          var centerX = nRect.left + nRect.width / 2 - cRect.left;
+          var centerY = nRect.top + nRect.height / 2 - cRect.top;
+          if (traveller) {
+            traveller.style.left = centerX + "px";
+            traveller.style.top = centerY + "px";
+          }
+          if (fill) {
+            if (vw <= 560) {
+              fill.style.height = Math.max(0, centerY - 10) + "px";
+            } else {
+              var pct = (centerX / cRect.width) * 100 - 4;
+              if (pct < 0) pct = 0;
+              fill.style.width = pct + "%";
+            }
+          }
+        }
+
+        function activate(i) {
+          current = i;
+          for (var k = 0; k < steps.length; k++) {
+            steps[k].classList.remove("active");
+          }
+          if (steps[i]) steps[i].classList.add("active");
+          position(i);
+        }
+
+        activate(0);
+        setInterval(function () {
+          var next = (current + 1) % steps.length;
+          activate(next);
+        }, 2000);
+
+        window.addEventListener("resize", function () {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            position(current);
+          }, 150);
         });
       })();
     </script>
