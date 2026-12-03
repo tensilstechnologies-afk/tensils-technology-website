@@ -77,6 +77,21 @@
       }
       h1, h2, h3 { font-family: "Sora", "Manrope", system-ui, sans-serif; color: var(--heading); }
       .teal { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      /* Typewriter headings: JS splits heading text into nowrap word
+         wrappers (.tw-w) and per-letter spans (.tw-l); letters reveal by
+         opacity + visibility — visibility:hidden is required so gradient
+         (background-clip:text) letters stay hidden until revealed;
+         colors, sizes and layout are untouched. */
+      .tw-w { white-space: nowrap; }
+      .tw-l { opacity: 0; visibility: hidden; }
+      .tw-l.tw-on { opacity: 1; visibility: visible; }
+      .tw-caret {
+        display: inline-block; width: 0.09em; height: 0.82em; margin-left: 0.05em;
+        vertical-align: -0.1em; border-radius: 2px;
+        background: linear-gradient(180deg, #00ACFE, #7B2FF7);
+        animation: twBlink 0.85s linear infinite;
+      }
+      @keyframes twBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       a { color: inherit; }
       img, svg { display: block; }
       button { font-family: inherit; cursor: pointer; }
@@ -300,6 +315,10 @@
         transition: opacity 0.3s ease;
       }
       .hv-view.hv-active { opacity: 1; }
+      /* Asymmetric fade: the outgoing scene leaves fast (0.1s) while the
+         incoming one keeps the base 0.3s fade-in, so two scenes are never
+         legible at once (no crossfade ghosting). */
+      .hv-view.hv-leaving { transition: opacity 0.1s ease; }
       .hero-visual .hv-view:not(.hv-active) * { animation-play-state: paused !important; }
       .hv-view-2, .hv-view-3 { display: flex; align-items: center; justify-content: center; }
 
@@ -1485,7 +1504,11 @@
          returns every SCENE_MS * views.length. */
       (function () {
         "use strict";
-        var views = document.querySelectorAll(".hero-visual .hv-view");
+        /* Explicit scene order — orbit -> code -> dashboard — selected by
+           class, not DOM order, so the cycle order is fixed in code. */
+        var views = [".hv-view-1", ".hv-view-2", ".hv-view-3"]
+          .map(function (cls) { return document.querySelector(".hero-visual " + cls); })
+          .filter(function (el) { return !!el; });
         if (views.length < 2) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         var SCENE_MS = 2000;
@@ -1502,10 +1525,25 @@
           for (i = 0; i < els.length; i++) els[i].style.animation = "";
         }
 
+        /* Drop the fast-fade class once the outgoing scene is gone, so a
+           later fade-in of the same view uses the base 0.3s transition. */
+        function resetLeaving(view) {
+          setTimeout(function () { view.classList.remove("hv-leaving"); }, 160);
+        }
+
         function activate(idx) {
           for (var i = 0; i < views.length; i++) {
-            if (i === idx) views[i].classList.add("hv-active");
-            else views[i].classList.remove("hv-active");
+            if (i === idx) {
+              views[i].classList.remove("hv-leaving");
+              views[i].classList.add("hv-active");
+            } else if (views[i].classList.contains("hv-active")) {
+              /* Outgoing scene: tag it hv-leaving (0.1s fade-out) as its
+                 hv-active is removed, so it never ghosts behind the
+                 incoming scene's slower 0.3s fade-in. */
+              views[i].classList.add("hv-leaving");
+              views[i].classList.remove("hv-active");
+              resetLeaving(views[i]);
+            }
           }
           restartAnims(views[idx]);
           current = idx;
@@ -1523,6 +1561,140 @@
 
         activate(0);
         tick();
+      })();
+    </script>
+    <script>
+      /* ---------- Typewriter headings (H1 / H2) ----------
+         The 1st word of a heading shows at once; the 2nd and 3rd words
+         type out letter by letter (~50ms per letter, opacity only), e.g.
+         "How are you?" -> "How" first, then R, A, R, E, Y, O, U.
+         Splitting is JS-only, so no-JS renders every heading complete.
+         The split recurses into existing inner spans, so the two-tone
+         colors (plain + .teal gradient) are preserved exactly; word
+         wrappers are nowrap, so layout never shifts. A blinking
+         blue -> violet caret follows the typing and is removed ~500ms
+         after the heading finishes. */
+      (function () {
+        "use strict";
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var LETTER_MS = 50;
+        var prepared = new Map();
+
+        function collectTextNodes(node, out) {
+          for (var i = 0; i < node.childNodes.length; i++) {
+            var child = node.childNodes[i];
+            if (child.nodeType === 3) out.push(child);
+            else if (child.nodeType === 1) collectTextNodes(child, out);
+          }
+        }
+
+        /* Split the heading into .tw-w word wrappers and .tw-l letter
+           spans (recursing into inner spans). Returns the letter spans
+           of words 2 and 3, in reading order; those start invisible. */
+        function splitHeading(heading) {
+          var textNodes = [];
+          collectTextNodes(heading, textNodes);
+          var typing = [];
+          var wordIndex = 0;
+          textNodes.forEach(function (textNode) {
+            var parts = textNode.nodeValue.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+                return;
+              }
+              var word = document.createElement("span");
+              word.className = "tw-w";
+              var isTyping = (wordIndex === 1 || wordIndex === 2);
+              for (var c = 0; c < part.length; c++) {
+                var letter = document.createElement("span");
+                letter.className = "tw-l";
+                letter.textContent = part.charAt(c);
+                if (isTyping) {
+                  letter.style.opacity = "0";
+                  letter.style.visibility = "hidden";
+                  typing.push(letter);
+                } else {
+                  letter.classList.add("tw-on");
+                  letter.style.opacity = "1";
+                  letter.style.visibility = "visible";
+                }
+                word.appendChild(letter);
+              }
+              wordIndex++;
+              frag.appendChild(word);
+            });
+            textNode.parentNode.replaceChild(frag, textNode);
+          });
+          return typing;
+        }
+
+        function prepare(heading) {
+          if (!prepared.has(heading)) prepared.set(heading, splitHeading(heading));
+          return prepared.get(heading);
+        }
+
+        function typeHeading(heading) {
+          if (!heading || heading.getAttribute("data-tw-done")) return;
+          heading.setAttribute("data-tw-done", "1");
+          var letters = prepared.get(heading) || [];
+          if (!letters.length) return;
+          var caret = document.createElement("span");
+          caret.className = "tw-caret";
+          caret.setAttribute("aria-hidden", "true");
+          letters[0].parentNode.insertBefore(caret, letters[0]);
+          var i = 0;
+          (function step() {
+            if (i >= letters.length) {
+              setTimeout(function () {
+                if (caret.parentNode) caret.parentNode.removeChild(caret);
+              }, 500);
+              return;
+            }
+            var letter = letters[i];
+            letter.classList.add("tw-on");
+            letter.style.opacity = "1";
+            letter.style.visibility = "visible";
+            letter.parentNode.insertBefore(caret, letter.nextSibling);
+            i++;
+            setTimeout(step, LETTER_MS);
+          })();
+        }
+
+        var h1 = document.querySelector("h1");
+        var h2s = document.querySelectorAll("h2:not(.card-title)");
+        if (h1) prepare(h1);
+        h2s.forEach(prepare);
+
+        /* H1 types on page load; the 4s fallback timer guarantees it
+           starts even if the load event is somehow missed. */
+        var h1Started = false;
+        function startH1() {
+          if (h1Started) return;
+          h1Started = true;
+          typeHeading(h1);
+        }
+        if (document.readyState === "complete") startH1();
+        else window.addEventListener("load", startH1);
+        setTimeout(startH1, 4000);
+
+        /* H2s type when scrolled into view — once each (data-tw-done). */
+        if (window.IntersectionObserver) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                io.unobserve(entry.target);
+                typeHeading(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          h2s.forEach(function (h) { io.observe(h); });
+        } else {
+          h2s.forEach(typeHeading);
+        }
       })();
     </script>
 </body>

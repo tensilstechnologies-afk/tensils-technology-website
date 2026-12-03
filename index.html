@@ -138,6 +138,13 @@ nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .hero h1{font-size:clamp(48px,6.4vw,94px);font-weight:800;white-space:nowrap}
 .hero h1 .teal{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .teal{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* typewriter headings: per-word / per-letter spans (JS-only split) */
+.tw-w{white-space:nowrap}
+.tw-l{opacity:0;visibility:hidden}
+.tw-l.on{opacity:1;visibility:visible}
+.tw-caret{display:inline-block;width:.07em;height:.82em;margin-left:.05em;vertical-align:-.06em;background:linear-gradient(180deg,#00ACFE,#7B2FF7);animation:twBlink .8s steps(1) infinite}
+@keyframes twBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tw-l{opacity:1;visibility:visible}.tw-caret{display:none}}
 .hero p.lead{font-size:clamp(16.5px,1.6vw,19.5px);color:var(--muted);max-width:520px;margin:26px 0 32px}
 .hero-ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 /* chevron visual */
@@ -732,6 +739,7 @@ a.btn-white:hover{background-image:linear-gradient(90deg,#BAE6FD,#E0E7FF,#C4B5FD
     if(finished) return; finished=true;
     pre.classList.add('gone');
     document.body.classList.add('hero-in');
+    if(window.__twStartH1) window.__twStartH1();
     setTimeout(function(){ pre.style.display='none'; },700);
   }
   if(reduced){ pct.textContent='100'; bar.style.width='100%'; setTimeout(finish,150); return; }
@@ -764,6 +772,124 @@ a.btn-white:hover{background-image:linear-gradient(90deg,#BAE6FD,#E0E7FF,#C4B5FD
     if(counting && performance.now()-lastTick>500){ stalled=true; finish(); clearInterval(wd); }
   },200);
   setTimeout(finish,7000); /* safety */
+})();
+/* ============ TYPEWRITER HEADINGS ============ */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function inIntroPhase(el){
+    var n=el.parentNode;
+    while(n && n!==document.body){
+      if(n.classList && n.classList.contains('intro-phase')) return true;
+      n=n.parentNode;
+    }
+    return false;
+  }
+  var h1=null, h2s=[];
+  var all=document.querySelectorAll('h1, h2');
+  for(var i=0;i<all.length;i++){
+    if(inIntroPhase(all[i])) continue;
+    if(all[i].tagName==='H1'){ if(!h1) h1=all[i]; }
+    else h2s.push(all[i]);
+  }
+  /* Split a heading's text into per-word wrappers (.tw-w, nowrap so layout
+     cannot shift) and per-letter spans (.tw-l), recursing into existing
+     inner spans so the two-tone / gradient colours are preserved.
+     Returns an array of words, each an array of letter spans. */
+  function splitHeading(h){
+    var words=[];
+    function wrapWord(text,parent,ref){
+      var w=document.createElement('span'); w.className='tw-w';
+      var letters=[];
+      for(var c=0;c<text.length;c++){
+        var s=document.createElement('span'); s.className='tw-l';
+        s.textContent=text.charAt(c);
+        w.appendChild(s); letters.push(s);
+      }
+      parent.insertBefore(w,ref||null);
+      if(letters.length) words.push(letters);
+    }
+    function processText(node){
+      var parent=node.parentNode, text=node.nodeValue;
+      var parts=text.split(/(\s+)/), ref=node;
+      for(var p=0;p<parts.length;p++){
+        var part=parts[p];
+        if(!part) continue;
+        if(/^\s+$/.test(part)){
+          parent.insertBefore(document.createTextNode(' '),ref);
+        } else {
+          wrapWord(part,parent,ref);
+        }
+      }
+      parent.removeChild(node);
+    }
+    function walk(node){
+      var kids=[];
+      for(var k=0;k<node.childNodes.length;k++) kids.push(node.childNodes[k]);
+      for(var j=0;j<kids.length;j++){
+        var child=kids[j];
+        if(child.nodeType===3) processText(child);
+        else if(child.nodeType===1 && child.tagName!=='BR') walk(child);
+      }
+    }
+    walk(h);
+    return words;
+  }
+  function typeHeading(h){
+    if(!h || h.getAttribute('data-tw-done')) return;
+    h.setAttribute('data-tw-done','1');
+    var words=h.__twWords;
+    if(!words || !words.length) return;
+    /* first word appears whole, like "How" in "How are you?" */
+    var first=words[0], a;
+    for(a=0;a<first.length;a++) first[a].className='tw-l on';
+    var caret=document.createElement('span');
+    caret.className='tw-caret'; caret.setAttribute('aria-hidden','true');
+    var anchor=first[first.length-1];
+    if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(caret,anchor.nextSibling);
+    else h.appendChild(caret);
+    var rest=[];
+    for(var w=1;w<words.length;w++) for(var c=0;c<words[w].length;c++) rest.push(words[w][c]);
+    if(!rest.length){
+      setTimeout(function(){ if(caret.parentNode) caret.parentNode.removeChild(caret); },500);
+      return;
+    }
+    var idx=0;
+    var timer=setInterval(function(){
+      var s=rest[idx];
+      s.className='tw-l on';
+      if(s.parentNode) s.parentNode.insertBefore(caret,s.nextSibling);
+      idx++;
+      if(idx>=rest.length){
+        clearInterval(timer);
+        setTimeout(function(){ if(caret.parentNode) caret.parentNode.removeChild(caret); },500);
+      }
+    },50);
+  }
+  var targets=h2s.slice();
+  if(h1) targets.unshift(h1);
+  for(var t=0;t<targets.length;t++) targets[t].__twWords=splitHeading(targets[t]);
+  /* H1 starts when the preloader reveals the page (finish() calls
+     window.__twStartH1); 4s fallback so it always starts. */
+  var h1Started=false;
+  window.__twStartH1=function(){
+    if(h1Started) return; h1Started=true;
+    typeHeading(h1);
+  };
+  setTimeout(window.__twStartH1,4000);
+  /* H2s start when scrolled into view, once each. */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      for(var e=0;e<entries.length;e++){
+        if(entries[e].isIntersecting){
+          typeHeading(entries[e].target);
+          io.unobserve(entries[e].target);
+        }
+      }
+    },{threshold:0.25});
+    for(var o=0;o<h2s.length;o++) io.observe(h2s[o]);
+  } else {
+    for(var f=0;f<h2s.length;f++) typeHeading(h2s[f]);
+  }
 })();
 /* ============ HEADER / NAV ============ */
 var header=document.getElementById('siteHeader');

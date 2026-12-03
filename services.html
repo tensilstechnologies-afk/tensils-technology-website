@@ -355,8 +355,9 @@
       }
       /* ---------- CTA rotator: three rotating visuals (chat / audit gauge / project deck) ---------- */
       .cta-rotator{ position:absolute; right:6px; top:50%; transform:translateY(-50%); width:430px; height:430px; pointer-events:none; }
-      .cta-visual{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .4s ease; }
+      .cta-visual{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .3s ease; }
       .cta-visual.on{ opacity:1; }
+      .cta-visual.leaving{ transition:opacity .1s ease; }
       .glass{
         background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.22);
         backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
@@ -396,17 +397,17 @@
       .gauge-list .ck{ flex:none; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:800; color:#081222; }
       .ck-o{ background:#FB923C; } .ck-p{ background:#F472B6; } .ck-y{ background:#FACC15; }
       /* (c) Fanned project deck */
-      .deck-wrap{ position:relative; width:340px; height:260px; }
-      .deck-card{ position:absolute; left:50%; top:50%; width:200px; padding:14px 16px; border-radius:16px; }
+      .deck-wrap{ position:relative; width:400px; height:260px; }
+      .deck-card{ position:absolute; left:50%; top:50%; width:160px; padding:14px 16px; border-radius:16px; }
       .deck-card .dc-head{ display:flex; align-items:center; gap:.5rem; font-family:"Sora",sans-serif; font-size:.8rem; font-weight:700; color:#fff; }
       .deck-card .dc-dot{ width:9px; height:9px; border-radius:50%; flex:none; }
       .deck-card .dc-lines{ margin-top:11px; display:grid; gap:6px; }
       .deck-card .dc-lines i{ display:block; height:6px; border-radius:3px; background:rgba(255,255,255,.28); }
       .deck-card .dc-lines i:nth-child(2){ width:72%; } .deck-card .dc-lines i:nth-child(3){ width:50%; }
       .deck-card .dc-tag{ display:inline-block; margin-top:11px; font-size:.64rem; font-weight:800; letter-spacing:.14em; padding:.28rem .6rem; border-radius:999px; color:#081222; }
-      .dc-1{ transform:translate(-88%,-50%) rotate(-7deg); animation:deckFloat 5s ease-in-out infinite; z-index:1; }
-      .dc-2{ transform:translate(-50%,-62%) rotate(0deg); animation:deckFloat 5s ease-in-out infinite; animation-delay:.7s; z-index:2; }
-      .dc-3{ transform:translate(-12%,-50%) rotate(7deg); animation:deckFloat 5s ease-in-out infinite; animation-delay:1.4s; z-index:1; }
+      .dc-1{ transform:translate(-100%,-50%) rotate(-8deg); animation:deckFloat 5s ease-in-out infinite; z-index:1; }
+      .dc-2{ transform:translate(-50%,-64%) rotate(0deg); animation:deckFloat 5s ease-in-out infinite; animation-delay:.7s; z-index:2; }
+      .dc-3{ transform:translate(0%,-50%) rotate(8deg); animation:deckFloat 5s ease-in-out infinite; animation-delay:1.4s; z-index:1; }
       @keyframes deckFloat{ 0%,100%{ margin-top:0; } 50%{ margin-top:-11px; } }
       .dc-1 .dc-dot{ background:#00ACFE; box-shadow:0 0 10px rgba(0,172,254,.9); } .dc-1 .dc-tag{ background:#7DD3FC; }
       .dc-2 .dc-dot{ background:#FACC15; box-shadow:0 0 10px rgba(250,204,21,.9); } .dc-2 .dc-tag{ background:#FACC15; }
@@ -493,8 +494,8 @@
         .foot-grid{ grid-template-columns:1fr 1fr; }
         .cta{ display:flex; flex-direction:column; }
         .cta-rotator{ position:relative; right:auto; top:auto; transform:none; order:2; width:min(330px,100%); height:330px; margin:2.4rem auto 0; }
-        .deck-wrap{ width:280px; height:220px; }
-        .deck-card{ width:170px; padding:12px 14px; }
+        .deck-wrap{ width:300px; height:240px; }
+        .deck-card{ width:140px; padding:12px 14px; }
         .deck-card .dc-head{ font-size:.72rem; }
       }
       @media (max-width:560px){
@@ -529,6 +530,20 @@
       a.btn-white:hover{background-image:linear-gradient(90deg,#BAE6FD,#E0E7FF,#C4B5FD,#E0E7FF,#BAE6FD);transform:translateY(-2px);box-shadow:0 14px 30px rgba(2,132,199,.25);animation-duration:1.8s}
       a.btn-dark:hover,a.header-cta:hover{background-image:linear-gradient(90deg,#0369A1,#1D4ED8,#6D28D9,#7B2FF7,#6D28D9,#1D4ED8,#0369A1);transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,120,220,.38);animation-duration:1.8s}
       @media (prefers-reduced-motion: reduce){a.btn-white,a.btn-dark,a.header-cta{animation:none}a.btn-white:hover,a.btn-dark:hover,a.header-cta:hover{transform:none}}
+    </style>
+    <style>
+      /* ===== Typewriter: per-word / per-letter spans (split by JS only) ===== */
+      .tw-w{ white-space:nowrap; }
+      .tw-l{ opacity:0; visibility:hidden; }
+      .tw-l.tw-on{ opacity:1; visibility:visible; }
+      .tw-caret{
+        display:inline-block; width:.08em; height:.85em; margin-left:.05em;
+        vertical-align:-.07em;
+        background:linear-gradient(180deg, #00ACFE, #7B2FF7);
+        animation:twBlink .9s steps(1, end) infinite;
+      }
+      @keyframes twBlink{ 0%,55%{ opacity:1; } 56%,100%{ opacity:0; } }
+      @media (prefers-reduced-motion: reduce){ .tw-caret{ display:none; } }
     </style>
   </head>
   <body>
@@ -1023,15 +1038,135 @@
       }
 
       // CTA rotator: three visuals crossfading every ~2s (1->2->3->1)
+      // Asymmetric fade: outgoing scene fades out fast (.1s via .leaving),
+      // incoming scene fades in over .3s — the two are never legible together
       var ctaVisuals = document.querySelectorAll('.cta-rotator .cta-visual');
       if (ctaVisuals.length && !reduceMotion) {
         var ctaIdx = 0;
         setInterval(function () {
-          ctaVisuals[ctaIdx].classList.remove('on');
+          var outgoing = ctaVisuals[ctaIdx];
           ctaIdx = (ctaIdx + 1) % ctaVisuals.length;
+          outgoing.classList.add('leaving');
+          outgoing.classList.remove('on');
           ctaVisuals[ctaIdx].classList.add('on');
+          setTimeout(function () { outgoing.classList.remove('leaving'); }, 160);
         }, 2000);
       }
+    </script>
+    <script>
+      // Typewriter: H1/H2 headings type out letter by letter (~50ms per letter).
+      // Only the 2nd and 3rd words of each heading type; every other word is
+      // visible from the start. Splitting is JS-only, so no-JS renders the
+      // headings complete. Opacity only — colours, sizes and layout untouched.
+      (function () {
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return; // headings show instantly, no typing
+
+        function splitTextNode(node) {
+          var parent = node.parentNode;
+          var parts = node.nodeValue.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(' '));
+              return;
+            }
+            var w = document.createElement('span');
+            w.className = 'tw-w';
+            for (var i = 0; i < part.length; i++) {
+              var l = document.createElement('span');
+              l.className = 'tw-l';
+              l.textContent = part.charAt(i);
+              w.appendChild(l);
+            }
+            frag.appendChild(w);
+          });
+          parent.replaceChild(frag, node);
+        }
+
+        function splitHeading(el) {
+          var nodes = Array.prototype.slice.call(el.childNodes);
+          nodes.forEach(function (node) {
+            if (node.nodeType === 3) splitTextNode(node);
+            else if (node.nodeType === 1 && node.tagName !== 'BR') splitHeading(node);
+          });
+        }
+
+        // Split a heading and return the letters that should type:
+        // the letters of its 2nd and 3rd words. All other letters are
+        // marked visible immediately.
+        function prepareHeading(el) {
+          el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''));
+          splitHeading(el);
+          var typing = [];
+          var words = el.querySelectorAll('.tw-w');
+          words.forEach(function (w, wi) {
+            var letters = w.querySelectorAll('.tw-l');
+            if (wi === 1 || wi === 2) {
+              letters.forEach(function (l) { typing.push(l); });
+            } else {
+              letters.forEach(function (l) { l.classList.add('tw-on'); });
+            }
+          });
+          return typing;
+        }
+
+        function typeHeading(el, letters) {
+          if (!el || el.getAttribute('data-tw-done')) return;
+          el.setAttribute('data-tw-done', '1');
+          if (!letters.length) return;
+          var caret = document.createElement('span');
+          caret.className = 'tw-caret';
+          caret.setAttribute('aria-hidden', 'true');
+          letters[0].parentNode.insertBefore(caret, letters[0]);
+          var i = 0;
+          var timer = setInterval(function () {
+            if (i >= letters.length) {
+              clearInterval(timer);
+              setTimeout(function () {
+                if (caret.parentNode) caret.parentNode.removeChild(caret);
+              }, 500);
+              return;
+            }
+            var l = letters[i];
+            l.classList.add('tw-on');
+            l.parentNode.insertBefore(caret, l.nextSibling);
+            i++;
+          }, 50);
+        }
+
+        // H1: type on page load, with a 4s fallback so it always starts
+        var h1 = document.querySelector('h1');
+        var h1Letters = h1 ? prepareHeading(h1) : [];
+        function startH1() { typeHeading(h1, h1Letters); }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', startH1);
+        } else {
+          startH1();
+        }
+        setTimeout(startH1, 4000);
+
+        // H2s: type when scrolled into view (once per heading)
+        var h2s = document.querySelectorAll('h2');
+        var prepared = [];
+        h2s.forEach(function (h) { prepared.push({ el: h, letters: prepareHeading(h) }); });
+        if ('IntersectionObserver' in window) {
+          var twIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                twIO.unobserve(entry.target);
+                prepared.forEach(function (p) {
+                  if (p.el === entry.target) typeHeading(p.el, p.letters);
+                });
+              }
+            });
+          }, { threshold: 0.25 });
+          prepared.forEach(function (p) { twIO.observe(p.el); });
+        } else {
+          prepared.forEach(function (p) { typeHeading(p.el, p.letters); });
+        }
+      })();
     </script>
   </body>
 </html>

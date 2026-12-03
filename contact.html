@@ -486,6 +486,14 @@
       a.btn-quote,button.btn-send{background-image:linear-gradient(90deg,#0369A1,#1D4ED8,#6D28D9,#7B2FF7,#6D28D9,#1D4ED8,#0369A1);background-size:220% 100%;animation:btnFlow 3.5s ease-in-out infinite}
       a.btn-quote:hover,button.btn-send:hover{background-image:linear-gradient(90deg,#0369A1,#1D4ED8,#6D28D9,#7B2FF7,#6D28D9,#1D4ED8,#0369A1);transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,120,220,.38);animation-duration:1.8s}
       @media (prefers-reduced-motion: reduce){a.btn-quote,button.btn-send{animation:none}a.btn-quote:hover,button.btn-send:hover{transform:none}}
+      /* Typewriter effect on H1/H2 in main — JS splits headings into word/letter
+         spans and reveals letters by opacity only; no color/size/layout change */
+      .tw-w{white-space:nowrap}
+      .tw-l{opacity:0;visibility:hidden}
+      .tw-l.on{opacity:1;visibility:visible}
+      .tw-caret{display:inline-block;width:.09em;height:.82em;margin-left:.05em;vertical-align:-.07em;background:linear-gradient(180deg,#00ACFE,#7B2FF7);animation:twBlink .8s steps(1,end) infinite}
+      @keyframes twBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+      @media (prefers-reduced-motion: reduce){.tw-l{opacity:1;visibility:visible}.tw-caret{display:none}}
     </style>
   </head>
   <body>
@@ -1049,6 +1057,135 @@
             position(current);
           }, 150);
         });
+      })();
+    </script>
+    <script>
+      /* Typewriter effect — H1/H2 headings in main content type out letter by
+         letter (~50ms per letter). The first word is shown at once; the words
+         after it type out. Splitting is JS-only, so without JS the headings
+         render complete. Reveal is opacity only — colors (white + blue→violet
+         gradient), sizes and layout are untouched. */
+      (function () {
+        "use strict";
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var headings = document.querySelectorAll("main h1, main h2");
+        if (!headings.length) return;
+
+        function splitHeading(el) {
+          var letters = [];
+          var wordIndex = 0;
+          function handleText(textNode) {
+            var frag = document.createDocumentFragment();
+            var parts = textNode.nodeValue.split(/(\s+)/);
+            for (var i = 0; i < parts.length; i++) {
+              var part = parts[i];
+              if (!part) continue;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                var w = document.createElement("span");
+                w.className = "tw-w";
+                w.setAttribute("aria-hidden", "true");
+                var isFirstWord = wordIndex === 0;
+                for (var j = 0; j < part.length; j++) {
+                  var l = document.createElement("span");
+                  l.className = isFirstWord ? "tw-l on" : "tw-l";
+                  l.textContent = part.charAt(j);
+                  w.appendChild(l);
+                  letters.push(l);
+                }
+                wordIndex++;
+                frag.appendChild(w);
+              }
+            }
+            textNode.parentNode.replaceChild(frag, textNode);
+          }
+          function walk(node) {
+            var children = Array.prototype.slice.call(node.childNodes);
+            for (var i = 0; i < children.length; i++) {
+              var child = children[i];
+              if (child.nodeType === 3) handleText(child);
+              else if (child.nodeType === 1 && child.tagName !== "BR") walk(child);
+            }
+          }
+          walk(el);
+          return letters;
+        }
+
+        function typeHeading(el, letters) {
+          if (el.getAttribute("data-tw-done")) return;
+          el.setAttribute("data-tw-done", "1");
+          var queue = [];
+          var lastShown = null;
+          for (var i = 0; i < letters.length; i++) {
+            if (letters[i].classList.contains("on")) lastShown = letters[i];
+            else queue.push(letters[i]);
+          }
+          if (!queue.length) return;
+          var caret = document.createElement("span");
+          caret.className = "tw-caret";
+          caret.setAttribute("aria-hidden", "true");
+          if (lastShown && lastShown.parentNode) {
+            lastShown.parentNode.insertBefore(caret, lastShown.nextSibling);
+          } else {
+            el.insertBefore(caret, el.firstChild);
+          }
+          var idx = 0;
+          (function step() {
+            if (idx >= queue.length) {
+              setTimeout(function () {
+                if (caret.parentNode) caret.parentNode.removeChild(caret);
+              }, 500);
+              return;
+            }
+            var letter = queue[idx++];
+            letter.classList.add("on");
+            if (letter.parentNode) letter.parentNode.insertBefore(caret, letter.nextSibling);
+            setTimeout(step, 50);
+          })();
+        }
+
+        var jobs = [];
+        Array.prototype.forEach.call(headings, function (el) {
+          var letters = splitHeading(el);
+          var words = el.querySelectorAll(".tw-w");
+          var label = Array.prototype.map
+            .call(words, function (w) { return w.textContent; })
+            .join(" ");
+          if (label) el.setAttribute("aria-label", label);
+          jobs.push({ el: el, letters: letters });
+        });
+
+        var h1Job = null;
+        jobs.forEach(function (job) {
+          if (job.el.tagName === "H1" && !h1Job) h1Job = job;
+        });
+        function startH1() {
+          if (h1Job) typeHeading(h1Job.el, h1Job.letters);
+        }
+        startH1();
+        window.addEventListener("load", startH1);
+        setTimeout(startH1, 4000); /* fallback: the H1 always starts typing */
+
+        var h2Jobs = jobs.filter(function (job) { return job.el.tagName === "H2"; });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                io.unobserve(entry.target);
+                h2Jobs.forEach(function (job) {
+                  if (job.el === entry.target) typeHeading(job.el, job.letters);
+                });
+              });
+            },
+            { threshold: 0.25 }
+          );
+          h2Jobs.forEach(function (job) { io.observe(job.el); });
+        } else {
+          h2Jobs.forEach(function (job) { typeHeading(job.el, job.letters); });
+        }
       })();
     </script>
   </body>
