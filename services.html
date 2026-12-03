@@ -236,6 +236,7 @@
       .stage-layer img.svc-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
       .svc-list{ display:flex; flex-direction:column; }
       .service{
+        position:relative;
         min-height:88vh; display:flex; align-items:center;
         padding:3rem 0;
         opacity:.28; transition:opacity .7s ease;
@@ -271,6 +272,14 @@
       .explore:hover .arr{ background:var(--teal); color:#050B16; transform:translateX(4px); }
       .explore:hover{ color:var(--teal); }
       .explore{ transition:color .3s; }
+      .service h2{color:var(--svcd)}
+      [data-theme="light"] .service h2{color:var(--svc)}
+
+      /* ---------- Snake border: service articles + stage panel ---------- */
+      @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+      @keyframes snakeSpin{to{--angle:360deg}}
+      .service::after,.stage-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--angle),#0A2540 0deg,#123A8F 70deg,#00ACFE 115deg,#7B2FF7 150deg,#EC4899 180deg,#991B1B 240deg,#312E81 300deg,#0A2540 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:snakeSpin 2.5s linear infinite;pointer-events:none;z-index:2}
+      @media (prefers-reduced-motion: reduce){.service::after,.stage-panel::after{animation:none}}
 
       /* ---------- How we work ---------- */
       .how{ padding:5.5rem 0 6rem; }
@@ -536,7 +545,7 @@
         <article class="service is-active" id="wordpress" data-index="0">
           <div class="svc-text">
             <div class="svc-index">01 — WEBSITES</div>
-            <h2 style="color:#0A2540">Word<span class="teal">Press</span></h2>
+            <h2 style="--svc:#0A2540;--svcd:#60A5FA">Word<span class="teal">Press</span></h2>
             <p>WordPress development for businesses that need a website that works as hard as they do: custom WordPress websites, Elementor builds, WooCommerce stores and landing pages — fast to launch, easy for your team to edit, and structured so the page you approve is exactly the page that goes live.</p>
             <ul class="tags">
               <li>Elementor</li><li>WooCommerce</li><li>Custom Themes</li><li>Landing Pages</li><li>Speed Optimisation</li>
@@ -551,7 +560,7 @@
         <article class="service" id="shopify" data-index="1">
           <div class="svc-text">
             <div class="svc-index">02 — ECOMMERCE</div>
-            <h2 style="color:#14532D">Shop<span class="teal">ify</span></h2>
+            <h2 style="--svc:#14532D;--svcd:#4ADE80">Shop<span class="teal">ify</span></h2>
             <p>Shopify development that turns browsers into buyers: complete Shopify store setup and redesigns, product and collection structure, bundles, discount logic and checkout flows that stay compliant and keep selling while you sleep.</p>
             <ul class="tags">
               <li>Theme Setup</li><li>Store Redesign</li><li>Bundles &amp; Boxes</li><li>Apps &amp; Integrations</li><li>Checkout Flows</li>
@@ -566,7 +575,7 @@
         <article class="service" id="web-development" data-index="2">
           <div class="svc-text">
             <div class="svc-index">03 — CUSTOM BUILDS</div>
-            <h2 style="color:#9A3412">Web <span class="teal">Development</span></h2>
+            <h2 style="--svc:#9A3412;--svcd:#FB923C">Web <span class="teal">Development</span></h2>
             <p>Custom web development when a template is not enough: bespoke websites and web applications built with React and Node.js — portfolios, booking systems, client portals and business tools shaped exactly around how your company works.</p>
             <ul class="tags">
               <li>React</li><li>Node.js</li><li>REST APIs</li><li>Booking Systems</li><li>Client Portals</li>
@@ -581,7 +590,7 @@
         <article class="service" id="seo" data-index="3">
           <div class="svc-text">
             <div class="svc-index">04 — GROWTH</div>
-            <h2 style="color:#134E4A">SE<span class="teal">O</span></h2>
+            <h2 style="--svc:#134E4A;--svcd:#2DD4BF">SE<span class="teal">O</span></h2>
             <p>SEO services that compound: technical SEO, on-page optimisation, keyword research and content structure that help the right customers find your business on Google — and keep finding you month after month.</p>
             <ul class="tags">
               <li>Technical SEO</li><li>On-Page SEO</li><li>Local SEO</li><li>Keyword Research</li><li>Site Audits</li>
@@ -596,7 +605,7 @@
         <article class="service" id="erp" data-index="4">
           <div class="svc-text">
             <div class="svc-index">05 — OPERATIONS</div>
-            <h2 style="color:#4C1D95">E<span class="teal">RP</span></h2>
+            <h2 style="--svc:#4C1D95;--svcd:#A78BFA">E<span class="teal">RP</span></h2>
             <p>ERP software for the whole business: TensilsOS brings HR, CRM, projects, tasks, attendance and analytics into a single ERP system with role-based access — so every team works from the same numbers.</p>
             <ul class="tags">
               <li>TensilsOS</li><li>HR &amp; Payroll</li><li>CRM</li><li>Role-Based Access</li><li>Analytics</li>
@@ -611,7 +620,7 @@
         <article class="service" id="business-dashboard" data-index="5">
           <div class="svc-text">
             <div class="svc-index">06 — INSIGHT</div>
-            <h2 style="color:#9F1239">Business <span class="teal">Dashboard</span></h2>
+            <h2 style="--svc:#9F1239;--svcd:#FB7185">Business <span class="teal">Dashboard</span></h2>
             <p>Custom business dashboards that turn scattered data into one clear view — sales, orders, stock and team performance in real time, so decisions take minutes instead of end-of-month spreadsheets.</p>
             <ul class="tags">
               <li>Custom Dashboards</li><li>Real-Time Reports</li><li>Sales &amp; Stock Views</li><li>Data Visualisation</li>
@@ -626,7 +635,7 @@
         <article class="service" id="management-systems" data-index="6">
           <div class="svc-text">
             <div class="svc-index">07 — SYSTEMS</div>
-            <h2 style="color:#1E3A8A">Management <span class="teal">Systems</span></h2>
+            <h2 style="--svc:#1E3A8A;--svcd:#818CF8">Management <span class="teal">Systems</span></h2>
             <p>Management systems built for the way you already work — POS systems for retail and restaurants, appointment booking software, and school, clinic and property management systems — replacing registers, notebooks and scattered chats.</p>
             <ul class="tags">
               <li>POS Systems</li><li>Restaurant RMS</li><li>Booking Systems</li><li>School &amp; Clinic</li><li>Property CRM</li>

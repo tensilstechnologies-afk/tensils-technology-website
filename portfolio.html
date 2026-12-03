@@ -279,6 +279,11 @@
         transition: border-color 0.2s ease, transform 0.2s ease;
       }
       .card:hover { border-color: rgba(123, 47, 247, 0.55); transform: translateY(-3px); }
+      @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+      @keyframes snakeSpin{to{--angle:360deg}}
+      .card.snake::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--angle),#0A2540 0deg,#123A8F 70deg,#00ACFE 115deg,#7B2FF7 150deg,#EC4899 180deg,#991B1B 240deg,#312E81 300deg,#0A2540 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:snakeSpin 2.5s linear infinite;animation-play-state:paused;pointer-events:none;z-index:2}
+      .card.snake.inview::after{animation-play-state:running}
+      @media (prefers-reduced-motion: reduce){.card.snake::after{animation:none}}
       .tile {
         position: relative; aspect-ratio: 16 / 9; overflow: hidden;
         border-radius: 19px 19px 0 0;
@@ -780,7 +785,7 @@
             ? thumbImgHTML(p.n)
             : '<div class="tile-chrome"><span class="tile-dots"><i></i><i></i><i></i></span><span class="tile-addr">' + esc(domainOf(p.u)) + '</span></div>' +
               '<span class="tile-letter">' + esc(firstLetter(p.n)) + '</span>';
-          return '<a class="card" href="' + esc(p.u) + '" target="_blank" rel="noopener">' +
+          return '<a class="card snake" href="' + esc(p.u) + '" target="_blank" rel="noopener">' +
             '<span class="arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>' +
             '<div class="tile' + (hasImg ? ' has-img' : '') + '" data-name="' + esc(p.n) + '"' + (hasImg ? '' : ' aria-hidden="true"') + '>' +
               tileInner +
@@ -976,6 +981,16 @@
             if (window.innerHeight + window.scrollY > document.body.offsetHeight - 700) renderMore();
           });
         }
+
+        /* snake borders animate only while in view (perf: 186 cards) */
+        (function(){
+          var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(reduce) return;
+          var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('inview',e.isIntersecting);});},{rootMargin:'80px'});
+          function watch(){document.querySelectorAll('.card.snake:not([data-snake])').forEach(function(c){c.setAttribute('data-snake','1');io.observe(c);});}
+          new MutationObserver(watch).observe(grid,{childList:true});
+          watch();
+        })();
 
         /* ---------- Hash deep links ---------- */
         function readHash() {

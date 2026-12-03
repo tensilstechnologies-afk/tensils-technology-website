@@ -93,6 +93,9 @@
         --footer-border: #dde7ee;
       }
 
+      @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+      @keyframes snakeSpin{to{--angle:360deg}}
+
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
@@ -212,12 +215,15 @@
       /* ---------- Contact action cards ---------- */
       .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 84px; }
       .action-card {
+        position: relative;
         background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
         padding: 26px 24px; text-decoration: none; display: flex; flex-direction: column;
         box-shadow: var(--card-shadow);
         transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.35s ease;
       }
       .action-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+      .action-card::after,.office-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--angle),#0A2540 0deg,#123A8F 70deg,#00ACFE 115deg,#7B2FF7 150deg,#EC4899 180deg,#991B1B 240deg,#312E81 300deg,#0A2540 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:snakeSpin 2.5s linear infinite;pointer-events:none;z-index:2}
+      @media (prefers-reduced-motion: reduce){.action-card::after,.office-card::after{animation:none}}
       .action-card .icon {
         width: 46px; height: 46px; border-radius: 12px; margin-bottom: 20px;
         background: rgba(0, 172, 254, 0.12); color: var(--teal);
@@ -328,6 +334,7 @@
 
       .office-col { display: flex; flex-direction: column; gap: 26px; }
       .office-card {
+        position: relative;
         background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
         padding: 30px 32px; box-shadow: var(--card-shadow);
       }
