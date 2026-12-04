@@ -671,7 +671,9 @@
       .load-note[hidden] { display: none; }
 
       /* ---------- CTA panel ---------- */
-      .cta-section { padding: 0 0 96px; }
+      .cta-section { padding: 0 0 96px; scroll-margin-top: 110px; }
+      .cta h2 { scroll-margin-top: 110px; }
+      @media (max-width: 720px) { .cta-section, .cta h2 { scroll-margin-top: 200px; } }
       .cta {
         position: relative; overflow: hidden; border-radius: 30px;
         background: linear-gradient(130deg, #081426 0%, #0d2150 55%, rgba(123, 47, 247, 0.38) 100%);
@@ -815,13 +817,14 @@
       [data-theme="light"] footer .blogo-dark{display:none}
       [data-theme="light"] footer .blogo-light{display:block}
       footer .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px;padding:44px 0 22px}
-      .foot-big{font-family:'Sora';font-weight:800;font-size:clamp(64px,10.5vw,200px);line-height:.95;text-align:center;padding:0;user-select:none;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#00ACFE 0%,#2563EB 22%,#7B2FF7 42%,#A78BFA 50%,#7B2FF7 58%,#2563EB 78%,#00ACFE 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:footSweep 6s ease-in-out infinite}
+      .foot-big{font-family:'Sora';font-weight:800;font-size:clamp(64px,10.5vw,200px);line-height:.95;text-align:center;padding:0;user-select:none;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#00ACFE 0%,#2563EB 20%,#7B2FF7 36%,#C4B5FD 46%,#FFFFFF 50%,#C4B5FD 54%,#7B2FF7 64%,#2563EB 80%,#00ACFE 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:footSweep 6s ease-in-out infinite}
       @keyframes footSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
       footer .foot-bottom{border-top:1px solid rgba(157,176,198,.16);padding:14px 0 26px;font-size:13px;color:#6E8299;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       footer h4{color:#fff;font-size:15px;margin:0 0 15px;font-family:inherit;letter-spacing:normal;text-transform:none}
       footer a{display:block;color:#9DB0C6;text-decoration:none;padding:5px 0;font-size:14.5px;transition:.2s}
       footer a:hover{color:#00ACFE}
       footer p{color:#9DB0C6;font-size:14.5px}
+      [data-theme="light"] footer a,[data-theme="light"] footer p{color:#43566B}
       footer .brand-logo{display:block;height:56px;width:auto}
       footer .brand{background:transparent;border-radius:10px;padding:7px 12px}
       footer .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
@@ -1207,7 +1210,7 @@
            and are upgraded in place when a chunk arrives later. If every fetch
            fails, the page simply keeps its letter tiles. */
         var THUMBS = {};
-        var THUMB_FILES = ["thumbs-1.json", "thumbs-1b.json", "thumbs-1c.json", "thumbs-2.json", "thumbs-3.json", "thumbs-4.json"];
+        var THUMB_FILES = ["thumbs-1.json", "thumbs-1b.json", "thumbs-1c.json", "thumbs-2.json", "thumbs-3.json", "thumbs-4.json", "thumbs-5.json", "thumbs-6.json", "thumbs-7.json"];
 
         function thumbImgHTML(name) {
           return '<img class="tile-img" loading="lazy" src="' + esc(THUMBS[name]) + '" alt="' + esc(name) + '" />';
