@@ -68,7 +68,7 @@ button,[role="button"],select,input,textarea{font-family:'Inter',sans-serif}
 .mark.xl{width:150px;height:118px}
 .mark.xl i{width:138px;height:58px}
 .mark.xl i:last-child{top:56px}
-.pre-word{position:absolute;left:50%;top:calc(47% + min(175px,37vw) + 32px);transform:translateX(-50%);font-family:'Sora';font-weight:600;font-size:clamp(13px,2.4vw,17px);letter-spacing:.42em;text-indent:.42em;color:#fff;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 1.4s ease}
+.pre-word{position:absolute;left:50%;top:calc(47% + min(175px,37vw) + 20px);transform:translateX(-50%);font-family:'Sora';font-weight:600;font-size:clamp(13px,2.4vw,17px);letter-spacing:.42em;text-indent:.42em;color:#fff;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity 1.4s ease}
 #preloader.show .pre-word{opacity:1}
 #preloader.x1 .pre-word{opacity:0;transition-duration:.4s}
 .pre-disc{position:absolute;left:50%;top:47%;width:min(350px,74vw);aspect-ratio:1;border-radius:50%;background:#050B16;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
@@ -380,7 +380,7 @@ footer a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;fon
 footer a:hover{color:var(--teal)}
 footer p{color:var(--muted);font-size:14.5px}
 .foot-bottom{border-top:1px solid var(--line);padding:14px 0 26px;font-size:13px;color:var(--muted2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.foot-big{font-family:'Sora';font-weight:800;font-size:clamp(64px,10.5vw,200px);line-height:.95;text-align:center;padding:0;user-select:none;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#00ACFE 0%,#2563EB 22%,#7B2FF7 42%,#A78BFA 50%,#7B2FF7 58%,#2563EB 78%,#00ACFE 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:footSweep 6s ease-in-out infinite}
+.foot-big{font-family:'Sora';font-weight:800;font-size:clamp(64px,10.5vw,200px);line-height:.95;text-align:center;padding:0;user-select:none;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#00ACFE 0%,#2563EB 20%,#7B2FF7 36%,#C4B5FD 46%,#FFFFFF 50%,#C4B5FD 54%,#7B2FF7 64%,#2563EB 80%,#00ACFE 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:footSweep 6s ease-in-out infinite}
 @keyframes footSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 /* ---------- WHATSAPP RAIL ---------- */
 .rail{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:80;display:flex;flex-direction:column;gap:11px}
@@ -416,6 +416,9 @@ footer p{color:var(--muted);font-size:14.5px}
 /* Newsletter band and globe panel stay dark: pin their dark palette */
 [data-theme="light"] .news-band{--ink:#EDF3FA;--muted:#9DB0C6;--teal:#00ACFE}
 [data-theme="light"] .globe-panel{--ink:#EDF3FA;--muted:#9DB0C6;--muted2:#6E8299;--line:rgba(157,176,198,.16);--teal:#00ACFE}
+[data-theme="light"] .globe-panel .globe-left h2{color:#EDF3FA}
+[data-theme="light"] .globe-panel .globe-tag .gt-t{color:#EDF3FA}
+[data-theme="light"] .globe-panel .loc-card b{color:#EDF3FA}
 /* Footer: white with dark text and teal headings */
 [data-theme="light"] footer{background:#FFFFFF}
 [data-theme="light"] footer h4{color:var(--teal)}
@@ -427,7 +430,8 @@ footer p{color:var(--muted);font-size:14.5px}
 .blogo-light{display:none}
 [data-theme="light"] .blogo-dark{display:none}
 [data-theme="light"] .blogo-light{display:block}
-img.pre-word{height:76px;width:auto;border-radius:12px;background:#01021E;padding:8px 16px;letter-spacing:0;text-indent:0}
+img.pre-word{height:clamp(90px,12.5vh,120px);width:auto;border-radius:0;background:transparent;padding:0;letter-spacing:0;text-indent:0}
+#preloader .mark i:last-child{background:var(--brand-grad);opacity:1}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
@@ -1216,14 +1220,20 @@ document.getElementById('newsForm').addEventListener('submit',function(e){
     {name:'Canada',lat:49.28,lon:-123.12,dx:-11,dy:-15,align:'right'},
     {name:'Australia',lat:-33.87,lon:151.21,dx:11,dy:-11,align:'left'},
     {name:'Netherlands',lat:52.37,lon:4.90,dx:12,dy:-21,align:'left'},
-    {name:'France',lat:48.85,lon:2.35,dx:-12,dy:11,align:'right'}
+    {name:'France',lat:48.85,lon:2.35,dx:-12,dy:11,align:'right'},
+    {name:'Germany',lat:52.52,lon:13.40,dx:13,dy:-3,align:'left'},
+    {name:'Spain',lat:40.42,lon:-3.70,dx:-12,dy:16,align:'right'},
+    {name:'Italy',lat:41.90,lon:12.50,dx:12,dy:15,align:'left'},
+    {name:'Brazil',lat:-23.55,lon:-46.63,dx:11,dy:-13,align:'left'},
+    {name:'Mexico',lat:19.43,lon:-99.13,dx:-11,dy:-15,align:'right'},
+    {name:'South Africa',lat:-26.20,lon:28.05,dx:11,dy:-11,align:'left'}
   ];
   CLIENTS.forEach(function(c){
     c.phi=c.lat*Math.PI/180; c.lam=c.lon*Math.PI/180;
     c.cf=Math.cos(c.phi); c.sf=Math.sin(c.phi);
   });
   /* pop-in cycle: pins appear 1.2s apart, hold, then softly fade and restart */
-  var PIN_CYCLE=15200, PIN_FADE_START=14300;
+  var PIN_CYCLE=16500, PIN_FADE_START=15700;
   function pinState(now,idx){
     if(reduced) return {a:1,s:1};
     var ct=(now-t0)%PIN_CYCLE;
@@ -1288,7 +1298,58 @@ document.getElementById('newsForm').addEventListener('submit',function(e){
       ctx.beginPath(); ctx.arc(mx,my,4.4,0,6.283); ctx.fillStyle='#00ACFE';
       ctx.shadowColor='rgba(0,172,254,.95)'; ctx.shadowBlur=18; ctx.fill(); ctx.shadowBlur=0;
     }
-    /* red client pins + glass labels, same projection as the dots */
+    /* connection arcs between consecutive pins in CLIENTS order: each arc
+       draws in over ~600ms starting when its target pin pops in, holds with
+       the pins, and fades out with the cycle fade. Projected every frame
+       with the same formula as the pins so arcs stick to the rotating globe. */
+    var proj=[];
+    for(i=0;i<CLIENTS.length;i++){
+      var cc=CLIENTS[i];
+      var ccl=Math.cos(cc.lam-rot);
+      proj.push({
+        x:cx+R*cc.cf*Math.sin(cc.lam-rot),
+        y:cy-R*cc.sf,
+        depth:0.16+0.84*((ccl+1)/2)
+      });
+    }
+    var cycleT=reduced?0:((now-t0)%PIN_CYCLE);
+    var cycleFade=1;
+    if(!reduced && cycleT>PIN_FADE_START) cycleFade=Math.max(0,1-(cycleT-PIN_FADE_START)/700);
+    for(i=0;i<CLIENTS.length-1;i++){
+      var prog;
+      if(reduced){ prog=1; }
+      else{
+        var aStart=(i+1)*1200;
+        if(cycleT<aStart) continue;
+        prog=Math.min(1,(cycleT-aStart)/600);
+      }
+      if(prog<=0 || cycleFade<=0) continue;
+      var A=proj[i], B=proj[i+1];
+      var avgDepth=(A.depth+B.depth)/2;
+      /* control point: chord midpoint pushed outward from the globe centre
+         so the curve bulges above the surface instead of cutting through */
+      var midX=(A.x+B.x)/2, midY=(A.y+B.y)/2;
+      var odx=midX-cx, ody=midY-cy;
+      var odist=Math.sqrt(odx*odx+ody*ody)||1;
+      var chord=Math.sqrt((B.x-A.x)*(B.x-A.x)+(B.y-A.y)*(B.y-A.y));
+      var lift=chord*0.22;
+      var ctrlX=midX+odx/odist*lift, ctrlY=midY+ody/odist*lift;
+      var segs=28, upto=Math.max(1,Math.round(segs*prog));
+      ctx.beginPath();
+      for(var s2=0;s2<=upto;s2++){
+        var tt=s2/segs, mt=1-tt;
+        var qx=mt*mt*A.x+2*mt*tt*ctrlX+tt*tt*B.x;
+        var qy=mt*mt*A.y+2*mt*tt*ctrlY+tt*tt*B.y;
+        if(s2===0) ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy);
+      }
+      ctx.strokeStyle='rgba(239,68,68,'+(0.45*avgDepth*cycleFade).toFixed(3)+')';
+      ctx.lineWidth=1.5; ctx.stroke();
+    }
+    /* red client pins + glass labels, same projection as the dots.
+       Label rects are collected during the pin pass, then clamped inside
+       the canvas and de-overlapped before being drawn, so no pill clips
+       off the edge or stacks on another. */
+    var labels=[];
     for(i=0;i<CLIENTS.length;i++){
       var c=CLIENTS[i];
       var pcl=Math.cos(c.lam-rot);
@@ -1314,19 +1375,43 @@ document.getElementById('newsForm').addEventListener('submit',function(e){
       ctx.lineTo(px,py);
       ctx.closePath(); ctx.fillStyle='rgba(239,68,68,'+pa.toFixed(3)+')'; ctx.fill();
       ctx.beginPath(); ctx.arc(px,headY,3*ps,0,6.283); ctx.fillStyle='rgba(255,255,255,'+pa.toFixed(3)+')'; ctx.fill();
-      /* glass label pill, screen-aligned */
+      /* glass label pill, screen-aligned: record the rect now (clamped
+         inside the canvas with a 4px margin); drawn after the pin pass */
       ctx.font='600 10.5px Inter, sans-serif';
       var tw=ctx.measureText(c.name).width;
       var pw=tw+23, ph=19;
       var lx=c.align==='left' ? px+c.dx : px+c.dx-pw;
       var ly=headY+c.dy-ph/2;
-      ctx.save(); ctx.globalAlpha=pa;
-      pillPath(lx,ly,pw,ph,9.5);
+      lx=Math.max(4,Math.min(lx,W-pw-4));
+      ly=Math.max(4,Math.min(ly,H-ph-4));
+      labels.push({name:c.name,lx:lx,ly:ly,pw:pw,ph:ph,pa:pa});
+    }
+    /* resolve overlaps: shift the later pill downward until clear,
+       re-clamping to the canvas after each shift */
+    for(i=0;i<labels.length;i++){
+      var L=labels[i], moved=true, guard=0;
+      while(moved && guard++<40){
+        moved=false;
+        for(var j=0;j<i;j++){
+          var O=labels[j];
+          if(L.lx<O.lx+O.pw && L.lx+L.pw>O.lx && L.ly<O.ly+O.ph && L.ly+L.ph>O.ly){
+            L.ly=O.ly+O.ph+2;
+            if(L.ly>H-L.ph-4) L.ly=H-L.ph-4;
+            moved=true;
+          }
+        }
+      }
+    }
+    for(i=0;i<labels.length;i++){
+      var L=labels[i];
+      ctx.save(); ctx.globalAlpha=L.pa;
+      pillPath(L.lx,L.ly,L.pw,L.ph,9.5);
       ctx.fillStyle='rgba(5,17,28,.82)'; ctx.fill();
       ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1; ctx.stroke();
-      ctx.beginPath(); ctx.arc(lx+9.5,ly+ph/2,2.4,0,6.283); ctx.fillStyle='#EF4444'; ctx.fill();
+      ctx.beginPath(); ctx.arc(L.lx+9.5,L.ly+L.ph/2,2.4,0,6.283); ctx.fillStyle='#EF4444'; ctx.fill();
       ctx.fillStyle='rgba(255,255,255,.96)'; ctx.textBaseline='middle';
-      ctx.fillText(c.name,lx+15,ly+ph/2+0.5);
+      ctx.font='600 10.5px Inter, sans-serif';
+      ctx.fillText(L.name,L.lx+15,L.ly+L.ph/2+0.5);
       ctx.restore();
     }
     if(!reduced && visible){ requestAnimationFrame(draw); }
