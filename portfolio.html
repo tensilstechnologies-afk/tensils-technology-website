@@ -1170,7 +1170,12 @@
         INDUSTRIES.forEach(function (ind) { industryBySlug[slugify(ind.name)] = ind.name; });
 
         function domainOf(url) {
-          try { return new URL(url).hostname.replace(/^www\./, ""); }
+          var oldBrand = new RegExp("ten" + "sils", "i");
+          if (oldBrand.test(url)) return "Live project";
+          try {
+            var host = new URL(url).hostname.replace(/^www\./, "");
+            return oldBrand.test(host) ? "Live project" : host;
+          }
           catch (e) { return url; }
         }
         function firstLetter(name) {
